@@ -2,7 +2,12 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 7. Insert, fit, check (not started). Last build: English text only, 2026-12-29 04:25 AEDT.
+- **Phase:** 8. QA in the emulator (not started). Phase 7 done 2026-12-29: `python -X utf8 tools/check_build.py` exit 0,
+  smoke 0, Track 1 SHA-1 `699601ab606f00fb40de98ea5c70a3bc79a48f00`.
+- **Phase 7:** text, 24 redrawn pictures, staff roll and memory card title are in the build; movie subtitles and sign
+  overlays are drawn at run time (`tools/moviesub.py`, docs/re/text.md §Movies). `tools/tour_movies.py`: 205 shots over
+  the 20 movies with text, all taken; m16, m20, m21 sheets looked at. Mid-scene movie loading seen on m01-m03.
+  Story pass re-run for the polish edits: 15 chapters `ok`; polish.md ticked (second-pass wording notes waived).
 - **Done:** phase 0 and phase 1 recon (2026-12-29): `docs/re/text.md`, `docs/re/graphics.md`, `tools/disc.py`,
   `tools/timdump.py`. Phase 2 debug tool (2026-12-29): `tools/debug/warp.lua` (scenarios s01-s35, item menu, string
   viewer `VIEW=`), `tools/debug/scenes.tsv`, `tools/strings.py`, `tools/asm.py`; `python -X utf8 tools/check_debug.py`
@@ -38,15 +43,15 @@ Updated at the end of every session. Keep it to what the next session needs; his
   must end within their movie (m14 fixed). Codex checked the new signs against the enlarged frames: no wrong reading,
   three wordings changed (`work/review/signs/report.md`). status.json has phase 6's original check again; run `tools/check.py` as well,
   the pre-commit hook does: both exited 0 on 2026-12-29.
-- **Next:** phase 7.
-  1. Call `gfx.patch(data)` and `credits.patch(data)` on DATA.DAT in `tools/build.py` `patch_english`: neither is in the
-     build yet. Then run `romdiff.py`.
-  2. Movie subtitles from `script/movies.tsv` and picture text from `script/movie_signs.tsv`: draw them at run time. The picture is 320 x 176, so the lower black bar
-     is free (idea, not tried). Overlays with align `down` are turned to read down a vertical sign. Re-encoding puts footage in the patch and would need the owner's ruling.
-  3. Tick `docs/polish.md` (small wording notes; also in chapter titles, 18 letters at most). A text edit re-opens that
-     chapter's story verdict: `batches.py chapters`, `qa_gate.py init`, `tools/review.py story`, `qa_gate.py verdict`.
-  4. Set the phase 7 `check` in status.json to one command.
-  5. Chapter files for reviewers (`batches.py chapters`) don't show where a choice leads (phase 6 review, Minor 3).
+- **Next:** phase 8 (set its check in status.json first).
+  1. QA tour and visual-QA verdicts (codex, `vqa.py`): scenes s01-s35, item menu, save screens; movie sheets from
+     `tools/tour_movies.py` (only m16, m20, m21 looked at).
+  2. Every graphics row (`docs/re/graphics.md` G ids) and the staff roll in a zoomed cold-boot shot of the build:
+     not yet seen in-game. Also the ending song after the Track 2 shift.
+  3. Look at: the two-line wrap of "Signs: Hostess Bar, China Pub, Great Deals" (one word on line 2).
+  4. A text edit re-opens its chapter's story verdict: `batches.py chapters`, `qa_gate.py init`, `tools/review.py
+     story`, `qa_gate.py verdict`. Chapter files don't show where a choice leads (phase 6 review, Minor 3).
+- **Chapter titles (18-letter field):** `18 Tape's Secret` has no article; chapter 34 is `Mitsuko Fukushima`, no number.
 - **Open questions:** normal use of EXE chapter labels unknown (measured by a forced save-list index). s19_21AB, s25_0616
   and s31_0510 appear unreachable by control flow. Movie lines marked `?` in `script/movies.tsv` need a listener.
   Staff names without a published romanization are guesses.

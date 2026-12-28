@@ -4,12 +4,17 @@ import re
 import struct
 import subprocess
 
+import credits
+import gfx
 import layout
+import moviesub
 from disc import ROOT
 from letters import font
 from strings import COUNT, GROUP4_LBA, GROUP4_TABLE, SCRIPT, SCRIPT_SIZE, instructions, script, script_offset, targets
 
 MARKERS = ROOT / "work/marker"
+FULL_WIDTH = {n: n + 0xFEE0 for n in range(33, 127)} | {32: 0x3000}
+MOVIE_TABLE = 0x8005A000 - 0x8000F800  # movieTable in english.asm, as a file offset
 COMMAND = re.compile(r"\{(color|speed):([0-9A-F]{2})\}")
 SAMPLE = " The quick brown fox jumps over the lazy dog."
 ASCII = "".join(map(chr, range(32, 127))) + "  "
@@ -166,15 +171,20 @@ def patch_english(tree, lba):
     holds one sector table per group (relative to a constant), so new table values are the whole change."""
     exe_path, dat_path = tree / "SLPS_018.69", tree / "DATA.DAT"
     data = bytearray(dat_path.read_bytes())
+    gfx.patch(data)  # before the script chunks are copied: some hold pictures
+    credits.patch(data)
     (tree / "letters.bin").write_bytes(font())
     subprocess.run([ROOT / "tools/armips/armips.exe", ROOT / "tools/english.asm", "-erroronwarning"],
                    cwd=tree, check=True)
     exe = bytearray(exe_path.read_bytes())
     for row in json.loads((ROOT / "script/system.json").read_text(encoding="utf8")):
         a, length = row["offset"], row["max"] + 1
-        if row["box"] == "save_title":
-            continue  # phase 7: fixed store offsets in the save code (docs/re/text.md)
-        payload = encode(english(row))
+        if row["box"] == "save_title":  # the BIOS shows it: full-width Shift-JIS; english.asm moves the digits
+            payload = english(row).translate(FULL_WIDTH).encode("cp932")
+            if payload[36:40] != "Ａ）".encode("cp932") or len(payload) != 46:  # the offsets english.asm writes
+                raise ValueError(f'{row["id"]}: the slot letter must be the 19th of 23 characters, then ")"')
+        else:
+            payload = encode(english(row))
         if len(payload) >= length:
             raise ValueError(f'{row["id"]}: slot exceeded')
         exe[a:a+length] = payload.ljust(length, b"\0")
@@ -193,6 +203,9 @@ def patch_english(tree, lba):
     last += SCRIPT + len(script(data, exe, COUNT - 1))
     data[first:last] = bytes(last - first)  # nothing may still read the old copy
     struct.pack_into(f"<{COUNT+1}I", exe, GROUP4_TABLE, *(lba - GROUP4_LBA + s for s in sectors))
+    for n, block in moviesub.build().items():  # movie text follows the script
+        struct.pack_into("<2I", exe, MOVIE_TABLE + 8 * n, lba + len(moved) // 2048, len(block) // 2048)
+        moved += block
     (tree / "SCRIPT.DAT").write_bytes(moved)
     (ROOT / "work/view_en.json").write_text(json.dumps(view), encoding="utf8")
     exe_path.write_bytes(exe)

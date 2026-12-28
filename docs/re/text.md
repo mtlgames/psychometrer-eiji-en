@@ -157,6 +157,17 @@ copy at 0x80022770 is 46,000 bytes. The current build also enforces each smaller
   range, a double space, an odd-length line, a colour change, two pages and a five-row choice.
   This samples each layout. It does not prove reachability or correct fit in every story context.
 
+## Movies (verified: `tools/tour_movies.py`, mid-scene movies m01-m03 from the s01 warp)
+- Player `0x8003B114(movie 1-21, XA sector + 0x4198, frames - 5)`, PsyQ strplayer; movie = our mNN. Frame counts
+  at `0x8004FC78`, sectors at `0x8004FE58` (both indexed by movie - 1). It stops 5 frames early (m15: 9).
+- 320x240, 16-bit, double buffered. The picture is lines 32-208; the 32-line bar under it holds subtitles.
+  `PutDispEnv` call at `0x8003B6D0`; the frame on screen is the sector header's frame number (`*(gp-0x7EC8)+8`) - 2.
+- English: `tools/moviesub.py` pre-renders 1-bit pictures, one block per movie after the script in SCRIPT.DAT;
+  `english.asm` loads it at movie start (`0x8005B000`) and draws it each frame. No movie data in the patch.
+  The block and its staging buffer (`0x8005F000`) sit in the unused kanji bitmaps (`0x800584F8`-`0x8006B21A`);
+  RAM above 1 MB is used by scenes, don't move them there.
+- Track 2 (`ENDING.DA`) starts later by SCRIPT.DAT's length; the game plays it by `CdGetToc` (`0x80022EF0`).
+
 ## Disc
 XA.DAT (610 MB, XA/STR movies and voice): 22 real movies among 96 runs (`tools/xascan.py`,
 `tools/movies.py`; m21 is the opening). 320 x 176 at 15 fps, shown with black bars above and below. All speech is transcribed, timed

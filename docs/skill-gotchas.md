@@ -9,3 +9,4 @@ One line each: the reference file it belongs in, then the fact.
 - pipeline.md §Extract: the save title at EXE 0x5D808 touches icon bytes on the left. Scan for SJIS inside binary records and trace stores into the copied string for fixed-position fields.
 - emulator-qa.md §Visual QA: emu.py leaves named Lua PNGs in an existing output directory. Clear old proof shots in dedicated job folders before each run.
 - platform-ps1.md: on SLPS-01869 the choice box appears before its text. At 30 frames it was empty, at 120 frames all five options were visible.
+- emulator-qa.md §Hooks: PCSX-Redux Lua io.open is relative to the run's out folder; pass absolute paths. warp.lua mashing is emu.py's --mash, not --var MASH.

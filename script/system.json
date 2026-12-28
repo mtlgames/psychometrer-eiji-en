@@ -235,7 +235,7 @@
   "offset": 382984,
   "bytes": 44,
   "jp": "サイコメトラーＥＩＪＩ（Ａ）　　０話まで終了",
-  "en": "PSYCHOMETRER EIJI A 00",
+  "en": "PSYCHOMETRER EIJI(A) 00",
   "box": "save_title",
   "max": 47,
   "dynamic": {
@@ -1449,7 +1449,7 @@
   "offset": 386989,
   "bytes": 10,
   "jp": "２７兄と妹",
-  "en": "27 Brother, Sister",
+  "en": "27 Sibling Bond",
   "box": "chapter",
   "max": 32,
   "status": "done",

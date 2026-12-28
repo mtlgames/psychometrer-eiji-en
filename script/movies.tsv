@@ -30,7 +30,7 @@ m05	22.54	24.76	Ayaka		なにこれ、ダッサーイ	What IS this? It's sooo ta
 m05	25.46	27.53	Ishiguro	?	バイキンよけだよ	It's to keep the germs off you.
 m05	27.56	32.10	Ishiguro		いくらお子ちゃまでも、悪い虫が寄ってこないとも限らないからな	Even a little kid like you might have some pest come buzzing around.
 m05	32.76	35.90	Ayaka		だいたいね、お兄ちゃん考えが古いのよ	Honestly, big brother, you're so old-fashioned!
-m05	35.90	38.37	Ishiguro		俺はお前のためを思って言ってるんだぞ	I'm only saying it for your own good.
+m05	35.90	38.33	Ishiguro		俺はお前のためを思って言ってるんだぞ	I'm saying this for your own good.
 m06	24.00	25.34	Shima		はい、志摩です	Yes, Shima speaking.
 m06	25.78	27.34	Dispatcher		緊急事件が発生しました	We have an emergency.
 m06	27.96	29.46	Dispatcher		殺人の可能性があります	Possible homicide.
@@ -92,7 +92,7 @@ m14	8.40	10.20	Araki		大丈夫か	Are you all right?
 m14	10.20	12.40	Saki		うん、大丈夫	Yes. I'm all right.
 m14	12.40	14.04	Araki		よかった	Good...
 m14	24.12	29.86	Araki		もうすぐお前のところに行くぜ	I'll be with you soon...
-m14	34.00	35.00	Araki		真紀	...Maki.
+m14	33.60	34.66	Araki		真紀	...Maki.
 m15	9.70	11.58	Shima		じゃあ、行きましょう	Well then, let's go.
 m15	11.58	12.59	Saki		ええ	Yes.
 m15	17.60	18.90	Saki		なんだか	You know...

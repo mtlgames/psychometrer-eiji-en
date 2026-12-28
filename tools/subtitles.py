@@ -27,6 +27,8 @@ INDENT = 2  # left-aligned overlays start this far inside their rectangle
 SIZE = 14  # subtitle letters: over 1/15 of the picture height
 FRAMES = dict(zip((f"m{n:02}" for n in range(1, 22)), (  # pictures in each movie, decoded with ffmpeg
     921, 304, 206, 441, 580, 679, 670, 521, 218, 1107, 3013, 1193, 1181, 525, 429, 862, 1241, 1500, 564, 522, 1420)))
+# The player stops at its own frame count (EXE 0x8004FC78) less 5; that count is 4 short for m15.
+UNSHOWN = {"m15": 9}
 
 
 def table(name):
@@ -71,8 +73,9 @@ def cue_problems(rows):
             why.append("a label without its English")
         if (r["movie"], start) < last:
             why.append("overlaps the cue before")
-        if not 0 <= start < end <= FRAMES[r["movie"]] / FPS + 1e-6:
-            why.append(f"outside the movie, {FRAMES[r['movie']] / FPS:.2f} s long")
+        shown = (FRAMES[r["movie"]] - UNSHOWN.get(r["movie"], 5)) / FPS
+        if not 0 <= start < end <= shown + 0.005:
+            why.append(f"outside what the game plays of the movie, {shown:.2f} s")
         if end - start < SECONDS - 1e-6:
             why.append(f"{end - start:.2f} s on screen, at least {SECONDS}")
         elif len(en) / (end - start) > SPEED + 1e-6:
