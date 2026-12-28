@@ -1,2 +1,3 @@
 # SHA-1 of the supported dump, in sha1sum format (`sha1sum -c rom.sha1` works too). One line per file for discs.
-<sha1>  rom/<file>
+3d11b023145b3402d24966603fa8ffc7bde53deb  rom/Psychometrer Eiji (Japan) (Track 1).bin
+7ada919dd1de479890245e6a001062f9d37e0686  rom/Psychometrer Eiji (Japan) (Track 2).bin
