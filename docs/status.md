@@ -25,14 +25,20 @@ Updated at the end of every session. Keep it to what the next session needs; his
   speech: `script/movies.tsv`. `tools/build.py` makes the English text build; `check_marker.py` builds its markers in
   `build/marker/`. On screen only two s08 dialogue lines and the s04 field were looked at; s02 exits 0 but its last
   frame is black (not looked into, may be a movie or fade).
+  Phase 6 review fixes (2026-12-29): the police report says the killer cut his own throat (s04_0D73, s06_0B1E); all 21
+  movies surveyed shot by shot for Japanese in the picture (`docs/re/graphics.md`, overlays in `script/movie_signs.tsv`);
+  subtitles retimed to at most 15 letters a second, two lines of 40 (`tools/subtitles.py check|preview`). `tools/verify.py`
+  fails while any Important review finding is open (`docs/review-findings.tsv`). Codex re-reviewed the movies and
+  chapters 3 and 5 (both `ok`); its three movie findings are fixed, those three new lines were not reviewed again.
 - **Next:** phase 7.
   1. Call `gfx.patch(data)` and `credits.patch(data)` on DATA.DAT in `tools/build.py` `patch_english`: neither is in the
      build yet. Then run `romdiff.py`.
-  2. Movie subtitles from `script/movies.tsv`: draw them at run time. The picture is 320 x 176, so the lower black bar
+  2. Movie subtitles from `script/movies.tsv` and picture text from `script/movie_signs.tsv`: draw them at run time. The picture is 320 x 176, so the lower black bar
      is free (idea, not tried). Re-encoding puts footage in the patch and would need the owner's ruling.
   3. Tick `docs/polish.md` (small wording notes; also in chapter titles, 18 letters at most). A text edit re-opens that
      chapter's story verdict: `batches.py chapters`, `qa_gate.py init`, `tools/review.py story`, `qa_gate.py verdict`.
   4. Set the phase 7 `check` in status.json to one command.
+  5. Chapter files for reviewers (`batches.py chapters`) don't show where a choice leads (phase 6 review, Minor 3).
 - **Open questions:** normal use of EXE chapter labels unknown (measured by a forced save-list index). s19_21AB, s25_0616
   and s31_0510 appear unreachable by control flow. Movie lines marked `?` in `script/movies.tsv` need a listener.
   Staff names without a published romanization are guesses.

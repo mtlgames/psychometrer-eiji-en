@@ -1,0 +1,30 @@
+movie	first	last	x0	y0	x1	y1	size	align	paper	ink	jp	en
+m11	1575	1575	127	8	169	24	9	center	435a6c	c87890	立入禁止	KEEP OUT
+m11	1576	1576	127	35	169	51	9	center	435a6c	c87890	立入禁止	KEEP OUT
+m11	1577	1577	127	57	169	73	9	center	435a6c	c87890	立入禁止	KEEP OUT
+m11	1578	1578	127	70	169	86	9	center	435a6c	c87890	立入禁止	KEEP OUT
+m11	1579	1579	127	79	169	95	9	center	435a6c	c87890	立入禁止	KEEP OUT
+m11	1580	1580	127	83	169	99	9	center	435a6c	c87890	立入禁止	KEEP OUT
+m11	1581	1596	127	85	169	101	9	center	435a6c	c87890	立入禁止	KEEP OUT
+m16	0	14	137	20	180	152	12	center	d7e4cb	202028	石黒 綾香	Ayaka|Ishiguro
+m16	0	14	189	20	233	152	14	center	d4e1c9	202028	明日真 恵美	Emi|Asuma
+m20	240	256	96	36	220	86	14	center	9abbd0	202020	警視庁 在籍者一覧	Metropolitan Police|Personnel Directory
+m20	240	256	52	142	268	170	12	center	82adc3	202020	この名簿は国家公安委員会によって管理されています。	This directory is maintained by the|National Public Safety Commission.
+m20	257	271	24	42	134	74	12	center	97bbd0	202020	刑事部	Criminal Investigation|Bureau
+m20	257	271	158	45	300	60	12	left	dcdcdc	202020	刑事総務課	General Affairs Division
+m20	257	271	158	65	300	80	12	left	dcdcdc	202020	捜査第一課	First Investigation Division
+m20	257	271	158	84	300	99	12	left	dcdcdc	202020	捜査第二課	Second Investigation Division
+m20	257	271	158	104	300	119	12	left	dcdcdc	202020	捜査第三課	Third Investigation Division
+m20	257	271	158	123	300	138	12	left	dcdcdc	202020	捜査第四課	Fourth Investigation Division
+m20	257	271	158	143	300	158	12	left	dcdcdc	202020	捜査共助課	Joint Investigation Division
+m20	272	279	163	38	300	66	20	left	97b9cd	202020	荒木 和也	Kazuya Araki
+m20	272	316	163	90	275	133	16	left	99bacb	202020	経歴データ 現状データ	Career History|Current Status
+m20	280	283	163	38	300	66	20	left	97b9cd	202020	石井 聡	Satoshi Ishii
+m20	284	287	163	38	300	66	20	left	97b9cd	202020	熊井 啓一	Keiichi Kumai
+m20	288	291	163	38	300	66	20	left	97b9cd	202020	鈴木 正閏	Seijun Suzuki
+m20	292	295	163	38	300	66	20	left	97b9cd	202020	塚本 晋	Shin Tsukamoto
+m20	296	299	163	38	300	66	20	left	97b9cd	202020	遠藤 道郎	Michiro Endo
+m20	300	303	163	38	300	66	20	left	97b9cd	202020	町田 康司	Koji Machida
+m20	304	307	163	38	300	66	20	left	97b9cd	202020	市川 実和	Miwa Ichikawa
+m20	308	311	163	38	300	66	20	left	97b9cd	202020	佐伯 日向	Hinata Saeki
+m20	312	316	163	38	300	66	20	left	97b9cd	202020	志摩 亮子	Ryoko Shima

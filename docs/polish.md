@@ -34,3 +34,11 @@ Minor notes from the phase 6 story pass (codex). Tick each: fixed, or `waived: r
 - [ ] **s31_0CC3** - Arikawa explains that severe side effects have restricted testing to animals. The comma splice obscures the causal connection. - **Suggested EN:** `What are you doing? That drug isn't finished. The side effects are so severe we've only tested it on animals...`
 - [ ] **s31_149E** - Eiji offers Shima comfort while playing the mature romantic lead. "Cry on my chest" is less idiomatic than the familiar English expression that sets up her teasing comeback. - **Suggested EN:** `...Don't force it. If it hurts, y'know, you can cry on my shoulder.`
 - [ ] **s33_0731** - Sawaki recognizes that Arikawa's coldness reminded Shima of him. "My image crossed your mind" sounds stiff even for his cultivated register. - **Suggested EN:** `I see. So that's when you thought of me.`
+- [ ] `system_5E684` - The chapter title sounds clipped without its article. 20 letters in an 18-letter field: see system_5E894. - `18 The Tape's Secret`
+- [ ] `system_5E7AD` - The comma weakens the bond that is central to the chapter. 21 letters in an 18-letter field: see system_5E894. - `27 Brother and Sister`
+- [ ] `system_5E894` - Chapter 34's title alone drops its number. The full title needs 20 letters in an 18-letter field: look at the layout before dropping the number. - `34 Mitsuko Fukushima`
+- [ ] **s04_189C** - "A person who won't quit" sounds admirable, not annoying. - `...Look. Nobody likes a pest, you know.`
+- [ ] **s06_3093** - Haneyama's smug jab sounds stiff. - `It's a waste of time, but do your best. Best to get your failures out of the way while you're young... Ha ha ha!`
+- [ ] **s07_0606** - "What the hell, outta nowhere?" sounds awkward. - `What the hell's this all of a sudden?`
+- [ ] **s09_05BF** - "New power" is abstract for Toru's street vocabulary. - `It's that new crew musclin' in, the one I told you about before.`
+- [ ] **s09_073A** - "No-holds-barred lawless zone" is overworked; keep "lawless zone" for the callback at s09_08AC. - `Before anybody knew it, a bunch of weirdos had moved in. The whole place is a lawless zone, man.`
