@@ -1,0 +1,10 @@
+# group	wrap	line_max	shot	measurement on 256x240, English 7px/letter
+dialogue	px	196	work/qa/marker/viewer/ascii1.png	x46 y166/182/198, 28 each, arrow below. Check pair padding per colour/speed run.
+choice	none	32	work/qa/marker/viewer/choice.png	x16 in the 232px centred window, 5 rows at y46+15n. Size by longest option.
+prompt	stored	22	work/qa/marker/save/prompt.png	x20 y166, second row y181 for save. Longest slot holds 22, see also save/confirm.png.
+toggle	none	6	work/qa/marker/save/confirm.png	x108 y62/78 inside the 64px window, 3 pairs per slot.
+item	none	28	work/qa/marker/item/item.png	x48 y202, last ink x241 before the right edge at x249. Includes vibration settings.
+card	none	26	work/qa/marker/save/card.png	x52 y200 slot/data prompts. Other starts x52/61/62/66/72, obey the individual byte caps as well.
+overwrite	none	30	work/qa/marker/save/overwrite.png	x40 y208. Yes at column 18 and No in columns 24-29 (zero-based).
+progress	px	126	work/qa/marker/save/progress.png	18 letters centred in 130px at y59. Index zero has a further 8px shift.
+chapter	px	126	work/qa/marker/chapter/chapter.png	Same 33-byte stride and save-list test, index 35 forced for measurement. Native use unknown.

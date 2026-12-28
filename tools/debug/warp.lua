@@ -28,6 +28,9 @@ end
 local BUF = 0x07C954             -- script buffer (file chunk + 0x10220)
 local targets, ti, stop_at, shot_at, seen = {}, 0, nil, nil, false
 for o in (VIEW or ""):gmatch("[^,]+") do targets[#targets + 1] = assert(tonumber(o), "warp.lua: bad VIEW " .. o) end
+-- Optional explicit stop offsets from the rebuilt script, including 04 (choices, last target only).
+local stops = {}
+for o in (STOPS or ""):gmatch("[^,]+") do stops[#stops + 1] = BUF + assert(tonumber(o)) end
 
 local function end_of(off)      -- address of the 0x0C that closes the message at `off`
   local i = BUF + off + 3
@@ -52,13 +55,13 @@ if #targets > 0 then
         L.log("VIEW_DONE " .. #targets)
         return
       end
-      stop_at, seen = end_of(targets[ti]), false
+      stop_at, seen = stops[ti] or end_of(targets[ti]), false
       local a = 0x80000000 + BUF + targets[ti]
       r.v1 = a
       local s4 = r.s4 % 0x200000
       for k = 0, 3 do mem[s4 + k] = math.floor(a / 256 ^ k) % 256 end
     elseif p == stop_at and not seen then
-      seen, shot_at = true, L.frame + 30
+      seen, shot_at = true, L.frame + (mem[p] == 4 and 120 or 30)
     end
   end)
 end
@@ -69,7 +72,12 @@ L.on_frame(function(n)
     L.shot(string.format("v%05X.png", targets[ti]))
     L.log(string.format("VIEW %X frame %d", targets[ti], n))
     shot_at = nil
-    L.press("circle", 6)
+    if mem[stop_at] == 4 then
+      L.log("CHOICE " .. mem[stop_at + 2])
+      L.stop()
+    else
+      L.press("circle", 6)
+    end
   end
   -- in VIEW mode the mashing stops at the first swapped message; the viewer presses after each shot
   if press and n % 60 == 0 and ti == 0 and L.route_done() and not (menu and n > 7000) then L.press("circle", 6) end

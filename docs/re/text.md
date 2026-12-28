@@ -54,7 +54,7 @@ one two-byte glyph and advances by two. The extractor rejects unknown bytes and 
   a2 = SJIS string.
 - **Kanji 16x13, 1bpp big-endian, 26 B/glyph**, in the EXE at 0x800584F8 (file 0x48CF8), from 0x889F (level 1,
   to 0x9872). SJIS to glyph index: 0x8003A480 (tables 0x800583B0 non-kanji, 0x80058448 kanji).
-- English: glyphs exist, but the pitch is a fixed 12 px. Needs a VWF or a narrow font (phase 5).
+- Original glyphs have 12 pixels of ink. The advance is 14 px on all three paths. See the phase 5 notes below.
 
 ## Scenes (verified: warp and viewer, phase 2; `tools/debug/warp.lua`)
 - Story scripts are **DATA.DAT group 4**, chunk = scenario number 0-35. Script at chunk + **0x10220**,
@@ -67,10 +67,10 @@ one two-byte glyph and advances by two. The extractor rejects unknown bytes and 
 - Group 0-3 offset tables are sector offsets from base LBA; DATA.DAT starts at LBA 214.
 - Chunk 0 is a script too (vibration prompt, intro text) but warping into it from the boot stays black: not reached.
 - `tools/strings.py` lists the 2,818 original 0E offsets and first text for the debug viewer. The Lua
-  viewer scans for 0C without decoding operands. Extend it for choices, branches and relocated text.
+  viewer scans for 0C without decoding operands by default. For markers use explicit STOPS as described below.
 
 ## Dialogue box (seen at frame 6000-7500 of a cross-mash run)
-256x240 screen; portrait left, text from x≈45, about 200 px wide, 3 lines. Measure properly in phase 5.
+256x240 screen, portrait left. English starts at x46 with 196 px usable on each of three lines.
 
 ## EXE strings (verified by extraction and code references)
 File offsets, exclusive ends. Every slot has a NUL and zero padding.
@@ -108,7 +108,54 @@ and s31 +0510 for marker review.
 
 ## Free space (candidates, unverified)
 EXE zero runs: 0x421DC (4216 B), 0x5E945 (1723 B), 0x48298 (1061 B). Script blocks load at 0x8007C954; the size
-limit of that buffer is **unknown** (phase 5). The EXE font tables make DATA.DAT relayout possible.
+copy at 0x80022770 is 46,000 bytes. The current build also enforces each smaller on-disc limit.
+
+## English marker build (phase 5, verified by tools/check_marker.py)
+
+- `tools/english.asm` hooks the common glyph renderer (entry 0x80039D78) at 0x80039E5C.
+  0x8001434C draws dialogue, 0x8001768C options and 0x80011710 menus. All use two bytes per 14px sprite.
+  Byte one is ASCII + 0x7C (9C-FA), byte two is ASCII (20-7E). No command, newline or NUL can be mistaken
+  for a lead byte. The two masks are combined seven pixels apart in the game's existing upload buffer.
+  The English routine and masks occupy the start of the kanji font, 0x800584F8 through 0x80059DBF.
+  Only the separate SJIS kana/number path remains usable. Never mix original kanji with English.
+  At 0x80011748 the menu loop now stops at NUL, including for callers with fixed Japanese counts.
+- Encode each run between colour, speed and newline commands separately. A run of N letters consumes
+  14 × ceil(N/2) pixels and 2 × ceil(N/2) bytes. Odd runs get a trailing blank. Move changes to word
+  boundaries or absorb a space into that blank when translating. Use `docs/boxes.tsv` and the original
+  slot byte cap rounded down to even. The 0x5D8CC overwrite question reserves 18 letters before Yes,
+  then 4 for Yes, 2 for a separator and 6 for No (highlight x166 and x208 at 0x80049D14).
+- `tools/insert.py` keeps each chunk in its original sectors, updates both offset arrays and resizes
+  the 04 operand to the longest encoded option in pairs. Its stress build spends remaining space on
+  full-width dialogue lines (5,376), keeping shorter ID samples on the rest. S10 uses 42,445 of 42,464
+  bytes and s01 uses 5,598 of 5,600. For English, budget the whole script including control bytes,
+  tables, commands and pair padding. Additional pages need explicit 0C. Keep 04 immediately after
+  the prompt, and account for the 100 live sprites shared by text and choices.
+- The marker is the last four hex digits of the source offset in its bank. `work/marker/text.tsv`
+  contains every drawn field, including the three dead fragments for conservative coverage.
+  `work/marker/view.json` maps script IDs to [relocated 0E or null, start, exclusive end] in decimal.
+  Pass comma-separated 0E offsets in VIEW and corresponding 0C or 04 offsets in STOPS to warp.lua.
+  An exclusive end is a stop only when the next byte is the desired opcode. Put choices last.
+  The two-page example in check_marker.py also passes FIRST_PAGE to marker.lua to advance once.
+- Calibration against Japanese gives 358 spans with a 15-character longest line plus s04_2808
+  (22) and s25_0C7F (16). The interpreter increments the cell counter without wrapping
+  (0x800143A0). These original lines exceed the safe 14-pair budget. Store explicit English breaks.
+  All 22 spans with three breaks end on a break. There is no fourth line of ink.
+  All 2,818 message commands have the same second parameter 00. The draw path uses the same
+  x offset even without visible portrait art. The page arrow starts below the last line.
+- The spans s19_21AB, s25_0616 and s31_0510 lie entirely between an unconditional jump (03)
+  or return (FF, 0x800140E8) and the next label. No event, label, choice or conditional skip
+  enters them. Treat these as unreachable text, retain IDs for round trip and translate conservatively.
+- The title screen vibration question is EXE 0x3EB14. The vibration item labels use the item path.
+  The save test warps s01 and replaces its first 0E with 39 02 00 (native save command). It creates
+  an isolated emulator card, tests the list and overwrite dialog and verifies the BIOS title and save ID
+  in block 1. The title is system metadata with no in-game box. No BIOS browser measurement was made.
+  Only the progress table at 0x5DFD0 has a confirmed save-list reference (0x800464AC). The chapter
+  table immediately follows with the same stride. A separate cold boot forces index 35 at 0x800464A0
+  for a conservative fit test. Its normal use is still unknown. The invalid save label and two
+  Japanese chapter labels exceed the conservative 18-letter limit at Japanese pitch.
+- The width gate compares selected live pixels against the font, including the entire printable ASCII
+  range, a double space, an odd-length line, a colour change, two pages and a five-row choice.
+  This samples each layout. It does not prove reachability or correct fit in every story context.
 
 ## Disc
 XA.DAT (610 MB, XA/STR movies and voice): movies not surveyed for burnt-in text, voice not subtitled yet.

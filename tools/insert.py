@@ -1,0 +1,205 @@
+"""Build marker text from the extracted rows. Keep all script addresses relative to the original for IDs."""
+import json
+import re
+import struct
+import subprocess
+
+from disc import ROOT
+from letters import font
+from strings import COUNT, SCRIPT, SCRIPT_SIZE, instructions, script, script_offset, targets
+
+MARKERS = ROOT / "work/marker"
+COMMAND = re.compile(r"\{(color|speed):([0-9A-F]{2})\}")
+SAMPLE = " The quick brown fox jumps over the lazy dog."
+ASCII = "".join(map(chr, range(32, 127))) + "  "
+
+
+def pairs(text):
+    """Two printable letters per 14px sprite. The high byte must never alias an opcode."""
+    if any(not 32 <= ord(c) <= 126 for c in text):
+        raise ValueError(f"unencodable text: {text!r}")
+    data = bytearray((text + " " * (len(text) % 2)).encode("ascii"))
+    for i in range(0, len(data), 2):
+        data[i] += 0x7c
+    return bytes(data)
+
+
+def encode(text):
+    out = bytearray()
+    for i, line in enumerate(text.split("\n")):
+        if i:
+            out.append(13)
+        start = 0
+        for m in COMMAND.finditer(line):
+            out.extend(pairs(line[start:m.start()]))
+            out.extend((1 if m[1] == "speed" else 2, int(m[2], 16)))
+            start = m.end()
+        out.extend(pairs(line[start:]))
+    return bytes(out)
+
+
+def group(row):
+    p = row["offset"]
+    if row["box"] in ("dialogue", "choice", "toggle", "save_title", "progress"):
+        return row["box"]
+    if p == 0x3eb14 or 0x5d838 <= p <= 0x5d860:
+        return "prompt"
+    if row["box"] == "chapter":
+        return "chapter"
+    if row["box"] in ("item", "vibration"):
+        return "item"
+    if p == 0x5d8cc:
+        return "overwrite"
+    return "card"
+
+
+def fill(tag, width):
+    return (tag + SAMPLE)[:width-1] + "M" if width > len(tag) else tag
+
+
+def marker(row, full=False):
+    tag = "[" + row["id"][-4:] + "]"
+    box = group(row)
+    if box == "save_title":
+        # System metadata, parsed by BIOS. Slot at 12, episode at 15:17.
+        return "［Ｄ８０８］ＥＩＪＩ　（Ａ）　　０"
+    if box == "overwrite":
+        return tag + " Overwrite? " + "Yes /  No   "
+    if box not in ("choice", "dialogue"):
+        limit = dict(toggle=6, item=28, progress=18, chapter=18, card=26, prompt=22)[box]
+        return fill(tag, min(limit, row["max"] & ~1))
+    if box == "choice":
+        return fill(tag, 32 if row["id"].startswith("s10") and row["choice"] == 0x542a else
+                    min(24, max(len(tag), row["bytes"])))
+    if row["id"] in ("s10_272A", "s10_31CF"):
+        start = 0 if row["id"] == "s10_272A" else 50
+        test = ASCII[start:start+50]
+        return "\n".join([tag + test[:22], test[22:50], fill(tag, 28)])
+    if row["id"] == "s10_3213":
+        line = fill(tag, 28)
+        return "\n".join([line, line[:8] + "{color:02}" + line[8:18] + "{color:00}" + line[18:], line])
+    if row["id"] == "s10_0FCF":
+        return tag + " Odd!"
+    lines = []
+    for line in row["jp"].split("{br}"):
+        count = len(COMMAND.sub("", line))
+        width = 28 if full else max(6, min(28, 2 * count - 4))
+        text = fill(tag, width) if count else ""
+        # Keep the same commands and lead/trail colour changes around the test text.
+        before = after = ""
+        for m in COMMAND.finditer(line):
+            if COMMAND.sub("", line[:m.start()]):
+                after += m[0]
+            else:
+                before += m[0]
+        lines.append(before + text + after)
+    return "\n".join(lines)
+
+
+def stress_rows(rows, buf):
+    """Spend spare space on full-width pages without moving any sector boundary."""
+    labels = targets(buf)
+    end = list(instructions(buf, labels[0], len(buf), len(labels), last=True))[-1][1]
+    result = [marker(r) for r in rows]
+    spare = len(buf) - end - sum(len(encode(s)) - r["bytes"] for r, s in zip(rows, result))
+    # Prefer longer pages close to the limit. The rest keep their IDs and shorter filler.
+    upgrades = []
+    for i, row in enumerate(rows):
+        longer = marker(row, full=True)
+        if longer != result[i]:
+            upgrades.append((len(encode(longer)) - len(encode(result[i])), i, longer))
+    for cost, i, longer in sorted(upgrades):
+        if cost <= spare:
+            result[i] = longer
+            spare -= cost
+    return result
+
+
+def relocate(buf, rows):
+    """Return the rebuilt chunk tail and a mapping for the debug viewer."""
+    labels = targets(buf)
+    base = labels[0]
+    end = list(instructions(buf, base, len(buf), len(labels), last=True))[-1][1]
+    out = bytearray(buf[:base])
+    mapping = {}
+    pos = base
+    widths = {}
+    for row, payload in rows:
+        a = row["offset"]
+        if a < pos:
+            raise ValueError(f'{row["id"]}: overlapping edits')
+        for p in range(pos, a+1):
+            mapping[p] = len(out) + p - pos
+        out.extend(buf[pos:a])
+        out.extend(payload)
+        pos = a + row["bytes"]
+        if "choice" in row:
+            key = row["choice"]
+            widths[key] = max(widths.get(key, 0), len(payload) // 2)
+    for p in range(pos, end+1):
+        mapping[p] = len(out) + p - pos
+    out.extend(buf[pos:end])
+    for p, width in widths.items():
+        out[mapping[p]+1] = width
+    for p in [*range(4, 0x404, 4), *range(0x408, base, 4)]:
+        old = struct.unpack_from("<I", buf, p)[0] + base
+        struct.pack_into("<I", out, p, mapping[old] - base)
+    if targets(out) != [mapping[p] for p in labels]:
+        raise ValueError("label relocation failed")
+    if len(out) > min(SCRIPT_SIZE, len(buf)):
+        raise ValueError(f'script needs {len(out)} bytes, capacity {len(buf)}')
+    return out.ljust(len(buf), b"\0"), mapping
+
+
+def patch(tree):
+    exe_path, dat_path = tree / "SLPS_018.69", tree / "DATA.DAT"
+    data = bytearray(dat_path.read_bytes())
+    (tree / "letters.bin").write_bytes(font())
+    subprocess.run([ROOT / "tools/armips/armips.exe", ROOT / "tools/english.asm", "-erroronwarning"],
+                   cwd=tree, check=True)
+    exe = bytearray(exe_path.read_bytes())
+    MARKERS.mkdir(exist_ok=True)
+    text, view = [], {}
+    for n in range(-1, COUNT):
+        name = "system" if n < 0 else f"s{n:02}"
+        items = []
+        rows = json.loads((ROOT / "script" / f"{name}.json").read_text(encoding="utf8"))
+        if n >= 0:
+            buf = script(data, exe, n)
+            markers = stress_rows(rows, buf)
+        else:
+            markers = [marker(row) for row in rows]
+        for row, en in zip(rows, markers, strict=True):
+            box = group(row)
+            if COMMAND.findall(row["jp"]) != COMMAND.findall(en):
+                raise ValueError(f'{row["id"]}: changed command sequence')
+            if box == "dialogue":
+                for line in en.split("\n"):
+                    width = len(encode(line)) - 2 * len(COMMAND.findall(line))
+                    if width > 28:
+                        raise ValueError(f'{row["id"]}: pair padding overflows line')
+            payload = en.encode("cp932") if box == "save_title" else encode(en)
+            if n < 0:
+                a, length = row["offset"], row["max"]+1
+                if len(payload) >= length:
+                    raise ValueError(f'{row["id"]}: slot exceeded')
+                exe[a:a+length] = payload.ljust(length, b"\0")
+            else:
+                items.append((row, payload))
+            if box != "save_title":
+                jp = COMMAND.sub("", row["jp"]).replace("{br}", r"\n")
+                drawn = COMMAND.sub("", en).replace("\n", r"\n")
+                text.append("\t".join([row["id"], box, jp, drawn]))
+        if n >= 0:
+            payload, mapping = relocate(buf, items)
+            a = script_offset(exe, n) + SCRIPT
+            data[a:a+len(buf)] = payload
+            for row, raw in items:
+                p = row["offset"]
+                if payload[mapping[p]:mapping[p]+len(raw)] != raw:
+                    raise ValueError(f'{row["id"]}: misplaced text')
+                view[row["id"]] = [mapping.get(row["message"]), mapping[p], mapping[p+row["bytes"]]]
+    (MARKERS / "text.tsv").write_text("\n".join(text) + "\n", encoding="utf8")
+    (MARKERS / "view.json").write_text(json.dumps(view), encoding="utf8")
+    exe_path.write_bytes(exe)
+    dat_path.write_bytes(data)

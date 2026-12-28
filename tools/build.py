@@ -47,7 +47,9 @@ def build(identity=False):
         # Relative tree paths keep the XML tied to this run's extracted files.
         subprocess.run([TOOLS / "dumpsxiso.exe", "-q", "-x", "tree", "-s", "layout.xml", CUE],
                        cwd=folder, check=True)
-        # Future translation edits go in folder / "tree" when identity is false.
+        if not identity:
+            import insert
+            insert.patch(folder / "tree")
         subprocess.run([TOOLS / "mkpsxiso.exe", "-q", "-y", "-o", IMAGE, "-c", "combined.cue", "layout.xml"],
                        cwd=folder, check=True)
         split_tracks(folder)

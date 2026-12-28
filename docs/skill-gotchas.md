@@ -7,3 +7,5 @@ One line each: the reference file it belongs in, then the fact.
 - setup.md: `fetch_emu.py mkpsxiso` (v2.30) unpacks into a subfolder: the exes are in `tools/mkpsxiso/mkpsxiso-2.30-win64/`.
 - platform-ps1.md: mkpsxiso 2.30 combines data and CD audio in one BIN. Split at Track 2 INDEX 00 (here sector 278280), keeping the 150-sector pregap with Track 2, for byte-identical separate tracks.
 - pipeline.md §Extract: the save title at EXE 0x5D808 touches icon bytes on the left. Scan for SJIS inside binary records and trace stores into the copied string for fixed-position fields.
+- emulator-qa.md §Visual QA: emu.py leaves named Lua PNGs in an existing output directory. Clear old proof shots in dedicated job folders before each run.
+- platform-ps1.md: on SLPS-01869 the choice box appears before its text. At 30 frames it was empty, at 120 frames all five options were visible.
