@@ -1,43 +1,154 @@
-"""List the message ops of each scenario script: ids for the string viewer (tools/debug/warp.lua VIEW).
+"""Original group 4 scripts. See docs/re/text.md for the two indexes and opcode dispatch.
 
-    python -X utf8 tools/strings.py [SCENARIO...]     scenario<TAB>offset<TAB>text
-
-A message is `0E nn 00 [ops] text 0C`; the offset is that of the 0E in the script buffer (chunk + 0x10220).
-Recon-grade: phase 4's extractor replaces the pattern with a real opcode walk.
+    python -X utf8 tools/strings.py [SCENARIO...]   scenario<TAB>0E offset for VIEW<TAB>first text
 """
-import re
 import struct
 import sys
+from dataclasses import dataclass
 
-from disc import read_file
+from disc import ROOT, read_file
+from tbl import Table
 
-GROUP4_TABLE, GROUP4_BASE = 0x40334, 0x361C - 214  # EXE file offset; sectors relative to DATA.DAT
+GROUP4_TABLE, GROUP4_BASE = 0x40334, 0x361C - 214
 SCRIPT, SCRIPT_SIZE, COUNT = 0x10220, 0xB3B0, 36
-CHAR = rb"(?:[\x81-\x9f\xe0-\xea][\x40-\xfc])"
-TEXT = re.compile(CHAR + rb"(?:" + CHAR + rb"|[\x0d]|\x02[\x00-\x09])*\x0c")
+GLYPH = -1
+# Total bytes consumed, including the opcode. 04 and 15 have counted operands.
+SIZES = {
+    int(op, 16): size
+    for size, ops in {
+        1: "0b 0c 0d 28 3c 3d fc fd",
+        2: "01 02",
+        3: "03 05 06 09 0a 0e 0f 14 16 1e 23 29 2a 2b 2d 37 39 3a 3b 3e 3f fb fe ff",
+        4: "32 33 34 40",
+        6: "21",
+        7: "36",
+        8: "1f",
+        9: "38",
+        10: "20",
+        13: "35",
+    }.items()
+    for op in ops.split()
+}
+
+
+def script_offset(exe, n):
+    if not 0 <= n < COUNT:
+        raise ValueError(f"unknown scenario {n}")
+    return (struct.unpack_from("<I", exe, GROUP4_TABLE + 4 * n)[0] + GROUP4_BASE) * 2048
 
 
 def script(data, exe, n):
-    a = (struct.unpack_from("<I", exe, GROUP4_TABLE + 4 * n)[0] + GROUP4_BASE) * 2048
-    return data[a + SCRIPT : a + SCRIPT + SCRIPT_SIZE]
+    start = script_offset(exe, n)
+    sectors = struct.unpack_from("<I", exe, GROUP4_TABLE + 4 * (n + 1))[0]
+    stop = (GROUP4_BASE + sectors) * 2048
+    if not SCRIPT < stop - start <= SCRIPT + SCRIPT_SIZE:
+        raise ValueError(f"s{n:02}: invalid chunk size")
+    return data[start + SCRIPT:stop]
 
 
-def messages(buf):
-    """[(offset of 0E, text)] in script order."""
-    found, last = [], 0
-    for m in TEXT.finditer(buf):
-        o = buf.rfind(b"\x0e", max(last, m.start() - 24), m.start())
-        while o > 0 and buf[o + 2] != 0:
-            o = buf.rfind(b"\x0e", max(last, m.start() - 24), o)
-        last = m.end()
-        if o > 0:
-            text = m.group()[:-1].replace(b"\x0d", b"\\n")
-            found.append((o, re.sub(rb"\x02[\x00-\x09]", b"", text).decode("cp932", "replace")))
-    return found
+def targets(buf):
+    """Return script-relative label addresses. The sparse event table aliases these."""
+    count = struct.unpack_from("<I", buf, 0x404)[0]
+    base = 0x408 + 4 * count
+    labels = struct.unpack_from(f"<{count}I", buf, 0x408)
+    if not labels or labels[0] or any(a >= b for a, b in zip(labels, labels[1:])) or base + labels[-1] >= len(buf):
+        raise ValueError("bad label table")
+    events = struct.unpack_from("<256I", buf, 4)
+    if not set(events).issubset(labels):
+        raise ValueError("event offset outside label table")
+    return [base + offset for offset in labels]
+
+
+@dataclass(frozen=True)
+class Span:
+    start: int
+    end: int
+    box: str
+    label: int
+    message: int | None
+    choice: int | None = None
+    target: int | None = None
+
+
+def instructions(buf, start, stop, count, last=False):
+    """Walk even unreachable code. No implicit resync on bad operands or labels."""
+    p = start
+    while p < stop:
+        op = buf[p]
+        options = []
+        if op == 4:
+            width, rows = buf[p + 1:p + 3]
+            end = p + 3
+            for _ in range(rows):
+                q = buf.index(13, end, stop)
+                if not 0 < q - end <= 2 * width or (q - end) % 2:
+                    raise ValueError(f"bad choice at {end:#x}")
+                options.append((end, q))
+                end = q + 1
+            jumps = struct.unpack_from(f">{rows}H", buf, end)
+            if not rows or max(jumps) >= count:
+                raise ValueError(f"bad choice targets at {p:#x}")
+            options = [(a, b, dest) for (a, b), dest in zip(options, jumps)]
+            end += 2 * rows
+        elif op == 0x15:
+            end = p + 2 + 3 * buf[p + 1]
+        elif op in SIZES:
+            end = p + SIZES[op]
+            if op == 3 and int.from_bytes(buf[p + 1:end], "big") >= count:
+                raise ValueError(f"bad jump at {p:#x}")
+        elif 0x81 <= op <= 0x9F or 0xE0 <= op <= 0xEA:
+            op, end = GLYPH, p + 2
+            buf[p:end].decode("cp932")
+        else:
+            raise ValueError(f"unexpected opcode {op:02X} at {p:#x}")
+        if end > stop:
+            raise ValueError(f"instruction at {p:#x} crosses {stop:#x}")
+        yield p, end, op, options
+        p = end
+        if last and op in (0x2B, 0xFF) and not any(buf[p:stop]):
+            return
+    if last:
+        raise ValueError("missing final command")
+
+
+def spans(buf):
+    labels = targets(buf)
+    for label, start in enumerate(labels):
+        last = label + 1 == len(labels)
+        stop = len(buf) if last else labels[label + 1]
+        message = run = None
+        has_text = False
+        for p, end, op, options in instructions(buf, start, stop, len(labels), last):
+            if op in (GLYPH, 1, 2, 13):
+                if run is None:
+                    run = p
+                has_text |= op == GLYPH
+                continue
+            if has_text:
+                yield Span(run, p, "dialogue", label, message)
+            run, has_text = None, False
+            if op == 14:
+                message = p
+            elif op in (0xFD, 0xFF):
+                message = None
+            for a, b, dest in options:
+                yield Span(a, b, "choice", label, message, p, dest)
+        if has_text:
+            yield Span(run, stop, "dialogue", label, message)
+
+
+def japanese():
+    return Table.load(ROOT / "tbl/jp.tbl")
 
 
 if __name__ == "__main__":
     data, exe = read_file("DATA.DAT"), read_file("SLPS_018.69")
+    table = japanese()
     for n in map(int, sys.argv[1:] or range(COUNT)):
-        for o, text in messages(script(data, exe, n)):
-            print(f"{n}\t0x{o:X}\t{text}")
+        buf = script(data, exe, n)
+        shown = set()
+        for span in spans(buf):
+            if span.message is not None and span.message not in shown:
+                shown.add(span.message)
+                text, _ = table.decode(buf, span.start, span.end - span.start)
+                print(f"{n}\t0x{span.message:X}\t{text}")

@@ -1,0 +1,15 @@
+[
+ {
+  "id": "s35_046C",
+  "offset": 1132,
+  "bytes": 42,
+  "jp": "{color:01}キング・オブ・キムチ{color:00}を{br}手に入れた！！{br}",
+  "en": "",
+  "box": "dialogue",
+  "max": null,
+  "label": 1,
+  "message": 1125,
+  "status": "todo",
+  "notes": ""
+ }
+]

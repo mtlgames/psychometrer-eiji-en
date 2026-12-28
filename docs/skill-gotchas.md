@@ -6,3 +6,4 @@ One line each: the reference file it belongs in, then the fact.
 - emulator-qa.md: `scene_states.py` can't pass `--mash`, and `emu.py` rejects `--var MASH=`; the warp script must press buttons itself with `L.press`.
 - setup.md: `fetch_emu.py mkpsxiso` (v2.30) unpacks into a subfolder: the exes are in `tools/mkpsxiso/mkpsxiso-2.30-win64/`.
 - platform-ps1.md: mkpsxiso 2.30 combines data and CD audio in one BIN. Split at Track 2 INDEX 00 (here sector 278280), keeping the 150-sector pregap with Track 2, for byte-identical separate tracks.
+- pipeline.md §Extract: the save title at EXE 0x5D808 touches icon bytes on the left. Scan for SJIS inside binary records and trace stores into the copied string for fixed-position fields.
