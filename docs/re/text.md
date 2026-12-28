@@ -43,6 +43,18 @@ Opcodes compared: 01-06, 09-0F, 14-16, 1E-21, 23, 28-2B, 2D, 32-40, FB-FF. Handl
   to 0x9872). SJIS to glyph index: 0x8003A480 (tables 0x800583B0 non-kanji, 0x80058448 kanji).
 - English: glyphs exist, but the pitch is a fixed 12 px. Needs a VWF or a narrow font (phase 5).
 
+## Scenes (verified: warp and viewer, phase 2; `tools/debug/warp.lua`)
+- Story scripts are **DATA.DAT group 4**, chunk = scenario number 0-35 (36 entries have text; ~42k kana chars of the
+  total; group 3 chunk 28 has ~1.9k more, not identified). The script block is at chunk + **0x10220**, copied to RAM
+  **0x8007C954**, fixed copy size **0xB3B0 (46000 B)**: the limit for a longer English script.
+- `0x8002259C(record, n)` loads scenario n (record 0x801D9EE8, n stored at +0xE and +0x20). Cold boot passes 1.
+- Loader `0x80037E20(dest, group, index)` reads any DATA.DAT entry. Script op goes to a room through
+  `0x800162CC(record)` (group 0 chunk, sub-entry).
+- Group 0-3 offset tables are sector offsets from base LBA; DATA.DAT starts at LBA 214.
+- Chunk 0 is a script too (vibration prompt, intro text) but warping into it from the boot stays black: not reached.
+- Message op: `0E nn 00 [32.., 1E.., 3A..] text 0C`. `0D` newline, `02 0n` colour, `03 nn` jump, `04 03 02` choice
+  list (guess). About 2680 messages (`tools/strings.py`, pattern match; choices not listed).
+
 ## Dialogue box (seen at frame 6000-7500 of a cross-mash run)
 256x240 screen; portrait left, text from x≈45, about 200 px wide, 3 lines. Measure properly in phase 5.
 
