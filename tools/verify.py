@@ -22,6 +22,8 @@ from disc import ROOT, read_file
 REVIEW = ROOT / "work/review"
 LEDGER = ROOT / "docs/review-findings.tsv"
 CHAPTERS = ROOT / "work/qa/story/chapters"
+# What a ruling of docs/decisions.md leaves in Japanese: the asset and each survey row that shows it.
+KEPT = {"D5": ("サイコメトラーEIJI", ("G03", "M41", "M42", "M43"))}  # the logo has no official English version
 
 
 def digest(text):
@@ -149,9 +151,9 @@ def check_survey(text, drawn, signs, cues, decisions):
             used |= hits
             frames = {f for s in hits for f in range(s[2], s[3] + 1)}
             done = bool(hits) and (how == "subtitle" or frames == set(range(first, last + 1)))
-        elif re.fullmatch(r"kept: D\d+", how):  # legible Japanese: only what that ruling names (first word of the label)
-            ruling = re.search(rf"^\| {how[6:]} \|.*", decisions, re.M)
-            done = bool(ruling) and label.split()[0].lower() in re.findall(r"\w+", ruling[0].lower())
+        elif re.fullmatch(r"kept: D\d+", how):  # legible Japanese: only the asset and rows KEPT gives that ruling
+            asset, ids = KEPT.get(how[6:], ("", ()))
+            done = row[1] in ids and asset in label and bool(re.search(rf"^\| {how[6:]} \|", decisions, re.M))
         elif re.fullmatch(r"(unreadable|Latin): .{10,}", how):  # no ruling needed, so no Japanese may be quoted
             done = not batches.JAPANESE.search(label)
         else:

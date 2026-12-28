@@ -8,6 +8,7 @@ Overlays are for drawing at run time, so no movie frame goes in the patch. `firs
 x0 y0 x1 y1 the rectangle to fill with `paper` (movie pixels, 320 x 176), `|` a line break, colours RRGGBB.
 `align` is center, left, or down (centred, turned to read down a vertical sign). Size 8 is the pixel font Tiny5.
 `jp` holds the labels a row translates, `／` between them: tools/verify.py matches them to docs/re/graphics.md.
+`en` has one field per label, `／` between them too (shown as `|` in an overlay, `, ` in a subtitle).
 """
 import csv
 import subprocess
@@ -30,11 +31,24 @@ FRAMES = dict(zip((f"m{n:02}" for n in range(1, 22)), (  # pictures in each movi
 
 def table(name):
     with (ROOT / "script" / name).open(encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE))
+        rows = list(csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE))
+    joiner = {"movies.tsv": ", ", "movie_signs.tsv": "|"}.get(name)
+    return [compose(r, joiner) for r in rows] if joiner else rows
 
 
 def labels(row):
     return row["jp"].split("／")
+
+
+def compose(row, joiner):
+    """`en` holds one field per label of `jp`, `／` between them: join them as shown, keep the fields to check."""
+    parts = row["en"].split("／")
+    return row | {"en": joiner.join(parts), "parts": parts}
+
+
+def missing_english(row):
+    parts = row.get("parts", [row["en"]])
+    return len(parts) != len(labels(row)) or not all(p.split(": ")[-1].strip() for p in parts)
 
 
 def font(size):
@@ -53,6 +67,8 @@ def cue_problems(rows):
         why = []
         if not (en and en.isascii() and r["speaker"] and r["sure"] in ("", "?")):
             why.append("empty or non-ASCII field")
+        if missing_english(r):
+            why.append("a label without its English")
         if (r["movie"], start) < last:
             why.append("overlaps the cue before")
         if not 0 <= start < end <= FRAMES[r["movie"]] / FPS + 1e-6:
@@ -81,6 +97,8 @@ def sign_problems(rows):
         why = []
         if not (r["jp"] and r["en"].isascii() and all(lines)):
             why.append("empty or non-ASCII text")
+        if missing_english(r):
+            why.append("a label without its English")
         if not (0 <= first <= last < FRAMES[r["movie"]] and 0 <= x0 < x1 <= WIDTH and 0 <= y0 < y1 <= HEIGHT
                 and r["align"] in ("center", "left", "down")):
             why.append("bad frames, rectangle or align")

@@ -9,7 +9,7 @@ of many frames (that is how the garage board and the graffiti became readable).
 - `redrawn`: the image is in tools/gfx.py.
 - `overlay` / `subtitle`: rows of script/movie_signs.tsv, or `Sign` rows of script/movies.tsv, whose `jp` has exactly
   this label. Overlays must cover all the frames listed; a subtitle must start within them.
-- `kept: D<n>`: legible Japanese that ruling of docs/decisions.md allows. It must name the label's first word.
+- `kept: D<n>`: legible Japanese that ruling of docs/decisions.md allows. Its asset and row ID must be in `KEPT` in `tools/verify.py`.
 - `unreadable: why` / `Latin: why`: no legible Japanese, so the label describes it in English.
 
 ## Images (DATA.DAT)
