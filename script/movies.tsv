@@ -9,6 +9,7 @@ m01	28.58	29.58	Yusuke	?	ったく	Honestly...
 m01	54.02	56.96	Punk	?	ちゃんとバイクの名前を書いていったぜ	And he even wrote down the name of the bike.
 m02	3.64	10.96	Punk		で、王子様は１０秒で来るって？まあ、夢みたいなこと言っちゃってよ	So your prince'll be here in ten seconds, huh? Dream on, girlie.
 m02	12.56	14.32	Eiji		本当なんだな、それが	Funny thing is, it's true.
+m03	0.00	1.60	Sign		渋谷警備隊	Graffiti: Shibuya Patrol
 m03	7.42	8.56	Eiji		１０秒だ	Ten seconds flat.
 m03	9.40	11.88	Yusuke	?	お兄ちゃん、サイボーグ？	Big bro's a cyborg?
 m04	1.31	2.32	Ishiguro		おい！	Hey!
@@ -35,6 +36,7 @@ m06	25.78	27.34	Dispatcher		緊急事件が発生しました	We have an emergen
 m06	27.96	29.46	Dispatcher		殺人の可能性があります	Possible homicide.
 m06	30.34	33.01	Dispatcher		直ちに現場へ急行してください	Please proceed to the scene immediately.
 m06	33.82	35.46	Dispatcher		事件発生地点の住所は	The address is...
+m06	42.50	44.00	Sign		頭上高2M	Sign: Clearance 2 m
 m07	1.54	5.00	Ishiguro		あれ？これじゃ曲がってるか	Huh? Is this thing crooked?
 m07	18.72	24.34	Ishiguro		石黒綾香、誕生日おめでとう	Ayaka Ishiguro... Happy birthday!
 m07	26.56	28.96	Ishiguro		綾香、これからもよろしくな	Here's to many more together, Ayaka.
@@ -90,7 +92,7 @@ m14	8.40	10.20	Araki		大丈夫か	Are you all right?
 m14	10.20	12.40	Saki		うん、大丈夫	Yes. I'm all right.
 m14	12.40	14.04	Araki		よかった	Good...
 m14	24.12	29.86	Araki		もうすぐお前のところに行くぜ	I'll be with you soon...
-m14	34.10	35.11	Araki		真紀	...Maki.
+m14	34.00	35.00	Araki		真紀	...Maki.
 m15	9.70	11.58	Shima		じゃあ、行きましょう	Well then, let's go.
 m15	11.58	12.59	Saki		ええ	Yes.
 m15	17.60	18.90	Saki		なんだか	You know...
@@ -158,8 +160,10 @@ m19	1.04	5.50	Sawaki		ほら、ちょっと並べ替えれば、この通り	The
 m19	7.56	12.28	Shima		いつもあなたはそうやって、人の命をおもちゃにする	You always do this. You treat people's lives like toys.
 m19	12.28	14.08	Sawaki		それは心外だな	Now, that hurts.
 m19	14.80	19.42	Sawaki		僕におもちゃにされるのなら、光栄と思ってもらわないと	Anyone I choose as my plaything ought to feel honored.
+m19	23.14	24.50	Sign		中央通り	Sign: Chuo Avenue
 m19	24.54	25.96	Shima		沢木晃	Akira Sawaki...
 m19	25.96	30.90	Shima		あなたを絶対捕まえてみせる	I swear I'll catch you.
+m19	30.94	32.82	Sign		生命	Rooftop sign: Life Insurance
 m20	1.32	3.86	Sawaki		所詮はこの程度の器か	So that was all she amounted to.
 m20	5.54	8.74	Sawaki		ま、代わりはいくらでもいる	Well, there are plenty more where she came from.
 m20	9.52	11.28	Sawaki		それにしても、亮子のやつ	Still, that Ryoko...
@@ -167,3 +171,5 @@ m20	11.98	13.59	Sawaki		匂いで僕に気づくとは	She knew me by my scent.
 m20	16.34	19.52	Sawaki		さすがにそれは計算外だったな	Even I hadn't counted on that.
 m20	21.16	23.76	Sawaki		女性を待たせるのは僕の趣味じゃない	I don't like to keep a lady waiting.
 m20	24.62	28.30	Sawaki		そろそろ次のゲームを始めるとするか	Perhaps it's time to begin the next game.
+m21	62.60	64.80	Sign		パブ／乱パ	Neon signs: Pub, Sex Party
+m21	68.27	71.10	Sign		スナック／チャイナパ／大サービス	Signs: Hostess Bar, China Pub, Great Deals

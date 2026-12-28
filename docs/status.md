@@ -30,11 +30,19 @@ Updated at the end of every session. Keep it to what the next session needs; his
   subtitles retimed to at most 15 letters a second, two lines of 40 (`tools/subtitles.py check|preview`). `tools/verify.py`
   fails while any Important review finding is open (`docs/review-findings.tsv`). Codex re-reviewed the movies and
   chapters 3 and 5 (both `ok`); its three movie findings are fixed, those three new lines were not reviewed again.
+  Phase 6 second review fixes (2026-12-29): all 21 movies surveyed again on enlarged averaged frames. Every legible sign
+  now has an overlay or a `Sign` subtitle (shop signs, 東京TAXI, 中央通り, 生命, garage board, neon, two graffiti);
+  three more stills are redrawn (HOT RAMEN by day and night, NEW CDs), 24 pictures in all. `tools/verify.py` matches
+  each label (own ID in `docs/re/graphics.md`) to its own English, accepts legible Japanese only under a ruling of
+  `docs/decisions.md`, and also reads Critical findings (133 in the ledger). The magazine says "Sergeant". Subtitles
+  must end within their movie (m14 fixed). Codex checked the new signs against the enlarged frames: no wrong reading,
+  three wordings changed (`work/review/signs/report.md`). status.json has phase 6's original check again; run `tools/check.py` as well,
+  the pre-commit hook does: both exited 0 on 2026-12-29.
 - **Next:** phase 7.
   1. Call `gfx.patch(data)` and `credits.patch(data)` on DATA.DAT in `tools/build.py` `patch_english`: neither is in the
      build yet. Then run `romdiff.py`.
   2. Movie subtitles from `script/movies.tsv` and picture text from `script/movie_signs.tsv`: draw them at run time. The picture is 320 x 176, so the lower black bar
-     is free (idea, not tried). Re-encoding puts footage in the patch and would need the owner's ruling.
+     is free (idea, not tried). Overlays with align `down` are turned to read down a vertical sign. Re-encoding puts footage in the patch and would need the owner's ruling.
   3. Tick `docs/polish.md` (small wording notes; also in chapter titles, 18 letters at most). A text edit re-opens that
      chapter's story verdict: `batches.py chapters`, `qa_gate.py init`, `tools/review.py story`, `qa_gate.py verdict`.
   4. Set the phase 7 `check` in status.json to one command.

@@ -138,7 +138,7 @@ def magazine(im):
     text(im, box(12, 10, 222, 20), ["A Heroic Death to Save Citizens"], SANS, (232, 232, 232), stretch=1.2)
     text(im, box(15, 27, 252, 49), ["Tragedy of an Elite Policewoman"], NARROW, (248, 248, 248), stretch=1.2)
     fill(im, box(134, 57, 248, 159), (240, 240, 240))
-    body = ("Beauties die young, they say.", "So did Sgt. Maki Arikawa, who", "died with the bomber in the", "Kodan Bank siege.",
+    body = ("Beauties die young, they say.", "So did Sergeant Maki Arikawa.", "She died with the bomber in", "the Kodan Bank siege.",
             "", "One of the ablest officers of", "the Metropolitan Police, she", "gave her life for the hostages",
             "and saved the honor of a force", "dogged by scandal.", "", "This spring she had become", "engaged to her superior.",
             "Let no one squander what she", "died to protect.")
@@ -251,8 +251,22 @@ def phone(im):
     text(im, ((159, 98), (180, 102), (179, 108), (158, 104)), ["RECORD"], NARROW, (96, 96, 88))
 
 
+def ramen(paper, ink):
+    """The one readable shop sign of the street: it hangs vertically, so the English runs down it."""
+    def draw(im):
+        fill(im, box(82, 83, 88, 137), paper)
+        text(im, ((89, 85), (89, 136), (82, 136), (82, 85)), ["HOT RAMEN"], SANS, ink, stretch=1.4)
+    return draw
+
+
+def stand(im):
+    fill(im, box(207, 118, 229, 121), (184, 200, 112))
+    text(im, box(208, 118, 229, 122), ["NEW CDs"], SANS, (16, 16, 16), stretch=1.4)
+
+
 IMAGES = {
-    0x1FC8370: places, 0x1F551C0: title, 0x1846000: magazine, 0x1A29800: note, 0x1A74000: elevator,
+    0x18EC800: ramen((136, 176, 176), (112, 48, 64)), 0x1A5A000: ramen((48, 128, 160), (32, 16, 72)),
+    0x369CEC: stand, 0x1FC8370: places, 0x1F551C0: title, 0x1846000: magazine, 0x1A29800: note, 0x1A74000: elevator,
     0x19E4800: evidence, 0x19F4000: posters, 0x481C54: sign_front, 0x4331F0: sign_room, 0x442970: sign_hall,
     0x3C6BC4: sign_outside, 0x2CB1AC: alley,
     0x579B30: board(box(121, 64, 152, 69), box(123, 64, 151, 69)),

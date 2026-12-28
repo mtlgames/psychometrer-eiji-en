@@ -1,11 +1,11 @@
 """Phase 6 gate beyond the text lint: nothing a reviewer or the graphics survey raised is left open.
 
     python -X utf8 tools/verify.py           # every check (tools/check.py runs it)
-    python -X utf8 tools/verify.py findings  # add new Important findings to docs/review-findings.tsv
+    python -X utf8 tools/verify.py findings  # add new Critical and Important findings to docs/review-findings.tsv
 
-docs/review-findings.tsv has one row per Important finding of the batch, credits and movie reviews (work/review/):
-report, id, sha1 of the English the reviewer saw, note. A row is closed when that English is gone, or by a note
-that says why it stays.
+docs/review-findings.tsv has one row per Critical or Important finding of the batch, credits and movie reviews
+(work/review/): report, id, sha1 of the English the reviewer saw, note. A row is closed when that English is gone, or
+by a note that says why it stays.
 """
 import hashlib
 import re
@@ -28,13 +28,14 @@ def digest(text):
     return hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
 
 
-def important(report):
-    """Ids at the head of each bullet under the report's Important heading."""
-    section = re.search(r"^#+ Important\s*$(.*?)(?=^#+ (?:Minor|Assessment)|\Z)", report, re.M | re.S)
-    if not section:
-        raise ValueError("no Important heading")
+def serious(report):
+    """Ids at the head of each bullet under the report's Critical and Important headings."""
+    sections = dict(re.findall(r"^#+ (Critical|Important)\s*$(.*?)(?=^#+ (?:Critical|Important|Minor|Assessment)|\Z)",
+                               report, re.M | re.S))
+    if len(sections) < 2:
+        raise ValueError("no Critical or no Important heading")
     ids = []
-    for bullet in re.findall(r"^[-*] (.+)", section[1], re.M):
+    for bullet in re.findall(r"^[-*] (.+)", "\n".join(sections.values()), re.M):
         head = re.match(r"\*\*(.+?)\*\*|`(.+?)`", bullet)
         found = re.findall(r"s\d\d_[0-9A-F]{4,}|system_[0-9A-F]+|m\d\d \d+\.\d\d|\b\d+\b(?!\.)", head[0]) if head else []
         if not found:
@@ -69,7 +70,7 @@ def open_findings(rows, now):
 
 def reported():
     return [(p.name.removesuffix(".report.md"), i) for p in sorted(REVIEW.glob("*.report.md"))
-            for i in important(p.read_text(encoding="utf-8"))]
+            for i in serious(p.read_text(encoding="utf-8"))]
 
 
 def add_findings():
@@ -122,34 +123,43 @@ def check_credits():
             if batches.JAPANESE.search(r["jp"].replace("・", "") if r["en"] == "=" else r["en"]) or not r["en"]]
 
 
-def check_survey(text, drawn, signs, cues):
-    """Every surveyed item is redrawn, overlaid, subtitled or kept for a reason, and nothing is drawn unsurveyed."""
-    bad, images, overlaid = [], set(), set()
-    for where, _, how in re.findall(r"^\| ((?:0x|m\d\d).*?) \| (.*?) \| (.*?) \|$", text, re.M):
-        if where.startswith("0x"):
-            images.add(int(where, 16))
-        name, _, frames = where.partition(" ")
-        if how.startswith("kept: ") and len(how) > 10:
-            done = not where.startswith("0x") or int(where, 16) not in drawn
-        elif how == "redrawn":
-            done = int(where, 16) in drawn
-        elif how in ("overlay", "subtitle"):
-            first, last = map(int, frames.split("-"))
-            if how == "overlay":
-                hits = [(int(r["first"]), int(r["last"])) for r in signs if r["movie"] == name]
-                hits = [h for h in hits if first <= h[0] and h[1] <= last]
-                overlaid |= {(name, *h) for h in hits}
-                done = set(range(first, last + 1)) <= {f for a, b in hits for f in range(a, b + 1)}
-            else:
-                done = any(r["movie"] == name and r["speaker"] == "Sign"
-                           and first <= round(float(r["start"]) * subtitles.FPS) <= last for r in cues)
+def check_survey(text, drawn, signs, cues, decisions):
+    """Every surveyed label has its own English for all its frames, or an exception that holds, and nothing is drawn
+    unsurveyed. The rules for the table are in docs/re/graphics.md."""
+    bad, images, seen = [], set(), set()
+    shown = [("overlay", r["movie"], int(r["first"]), int(r["last"]), label) for r in signs
+             for label in subtitles.labels(r)]
+    shown += [("subtitle", r["movie"], at, at, label) for r in cues if r["speaker"] == "Sign"
+              for at in [round(float(r["start"]) * subtitles.FPS)] for label in subtitles.labels(r)]
+    used = set()
+    for line in re.findall(r"^\| (?!ID \|).*", text, re.M):
+        row = re.fullmatch(r"\| ([GM]\d\d) \| (?:(0x[0-9A-F]+)|(m\d\d) (\d+)-(\d+)) \| (.+?) \| (.+?) \|", line)
+        if not row or row[1] in seen:
+            bad.append(f"survey: malformed row or repeated ID: {line}")
+            continue
+        seen.add(row[1])
+        label, how = row[6], row[7]
+        offset = int(row[2], 16) if row[2] else None
+        images.add(offset)
+        if how == "redrawn":
+            done = offset in drawn
+        elif how in ("overlay", "subtitle") and row[3]:
+            first, last = int(row[4]), int(row[5])
+            hits = {s for s in shown if s[:2] == (how, row[3]) and s[4] == label and first <= s[2] and s[3] <= last}
+            used |= hits
+            frames = {f for s in hits for f in range(s[2], s[3] + 1)}
+            done = bool(hits) and (how == "subtitle" or frames == set(range(first, last + 1)))
+        elif re.fullmatch(r"kept: D\d+", how):  # legible Japanese: only what that ruling names (first word of the label)
+            ruling = re.search(rf"^\| {how[6:]} \|.*", decisions, re.M)
+            done = bool(ruling) and label.split()[0].lower() in re.findall(r"\w+", ruling[0].lower())
+        elif re.fullmatch(r"(unreadable|Latin): .{10,}", how):  # no ruling needed, so no Japanese may be quoted
+            done = not batches.JAPANESE.search(label)
         else:
             done = False
         if not done:
-            bad.append(f"survey: {where}: {how!r} is not so")
+            bad.append(f"survey: {row[1]} {label}: {how!r} is not so")
     bad += [f"survey: image {o:#x} is redrawn but not listed" for o in sorted(set(drawn) - images)]
-    bad += [f"survey: overlay {r['movie']} frame {r['first']} is not listed" for r in signs
-            if (r["movie"], int(r["first"]), int(r["last"])) not in overlaid]
+    bad += [f"survey: {s[0]} {s[1]} frame {s[2]} {s[4]} is not listed" for s in sorted(set(shown) - used)]
     return bad
 
 
@@ -158,7 +168,8 @@ def main():
     gfx.patch(bytearray(read_file("DATA.DAT")))  # raises when a picture can't be redrawn
     bad = check_findings() + check_chapters() + check_credits() + subtitles.cue_problems(cues)
     bad += subtitles.sign_problems(signs)
-    bad += check_survey((ROOT / "docs/re/graphics.md").read_text(encoding="utf-8"), gfx.IMAGES, signs, cues)
+    survey, decisions = ((ROOT / "docs" / p).read_text(encoding="utf-8") for p in ("re/graphics.md", "decisions.md"))
+    bad += check_survey(survey, gfx.IMAGES, signs, cues, decisions)
     print(f"verify: {len(ledger())} findings, {len(cues)} subtitles, {len(signs)} overlays, {len(bad)} problems")
     print("\n".join(bad))
     return 1 if bad else 0

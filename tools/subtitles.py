@@ -6,6 +6,8 @@
 
 Overlays are for drawing at run time, so no movie frame goes in the patch. `first`..`last` are frames (15 a second),
 x0 y0 x1 y1 the rectangle to fill with `paper` (movie pixels, 320 x 176), `|` a line break, colours RRGGBB.
+`align` is center, left, or down (centred, turned to read down a vertical sign). Size 8 is the pixel font Tiny5.
+`jp` holds the labels a row translates, `／` between them: tools/verify.py matches them to docs/re/graphics.md.
 """
 import csv
 import subprocess
@@ -21,8 +23,9 @@ FPS, WIDTH, HEIGHT = 15, 320, 176
 LETTERS, LINES, SECONDS, SPEED = 40, 2, 1.0, 15.0  # the skill's limits for voiced movies
 MARGIN = 16  # title-safe border on each side
 INDENT = 2  # left-aligned overlays start this far inside their rectangle
-FONT = ROOT / "fonts/LiberationSansNarrow-Bold.ttf"
 SIZE = 14  # subtitle letters: over 1/15 of the picture height
+FRAMES = dict(zip((f"m{n:02}" for n in range(1, 22)), (  # pictures in each movie, decoded with ffmpeg
+    921, 304, 206, 441, 580, 679, 670, 521, 218, 1107, 3013, 1193, 1181, 525, 429, 862, 1241, 1500, 564, 522, 1420)))
 
 
 def table(name):
@@ -30,8 +33,16 @@ def table(name):
         return list(csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE))
 
 
+def labels(row):
+    return row["jp"].split("／")
+
+
+def font(size):
+    return ImageFont.truetype(str(ROOT / f"fonts/{'Tiny5' if size == 8 else 'LiberationSansNarrow-Bold'}.ttf"), size)
+
+
 def width(text, size=SIZE):
-    return ImageFont.truetype(str(FONT), size).getlength(text)
+    return font(size).getlength(text)
 
 
 def cue_problems(rows):
@@ -44,6 +55,8 @@ def cue_problems(rows):
             why.append("empty or non-ASCII field")
         if (r["movie"], start) < last:
             why.append("overlaps the cue before")
+        if not 0 <= start < end <= FRAMES[r["movie"]] / FPS + 1e-6:
+            why.append(f"outside the movie, {FRAMES[r['movie']] / FPS:.2f} s long")
         if end - start < SECONDS - 1e-6:
             why.append(f"{end - start:.2f} s on screen, at least {SECONDS}")
         elif len(en) / (end - start) > SPEED + 1e-6:
@@ -68,11 +81,13 @@ def sign_problems(rows):
         why = []
         if not (r["jp"] and r["en"].isascii() and all(lines)):
             why.append("empty or non-ASCII text")
-        if not (0 <= first <= last and 0 <= x0 < x1 <= WIDTH and 0 <= y0 < y1 <= HEIGHT):
-            why.append("bad frames or rectangle")
-        if len(lines) * step(size) > y1 - y0:
+        if not (0 <= first <= last < FRAMES[r["movie"]] and 0 <= x0 < x1 <= WIDTH and 0 <= y0 < y1 <= HEIGHT
+                and r["align"] in ("center", "left", "down")):
+            why.append("bad frames, rectangle or align")
+        wide, high = (y1 - y0, x1 - x0) if r["align"] == "down" else (x1 - x0, y1 - y0)
+        if len(lines) * step(size) > high:
             why.append("too tall")
-        room = x1 - x0 - (INDENT if r["align"] == "left" else 0)
+        room = wide - (INDENT if r["align"] == "left" else 0)
         why += [f"{width(s, size):.0f} px, room for {room}: {s!r}" for s in lines if width(s, size) > room]
         for q in rows[:n]:
             if (q["movie"] == r["movie"] and int(q["first"]) <= last and first <= int(q["last"]) and int(q["x0"]) < x1
@@ -85,14 +100,16 @@ def sign_problems(rows):
 def draw(frame, r):
     """One overlay on a picture, as the run-time drawing should look."""
     x0, y0, x1, y1, size = (int(r[k]) for k in ("x0", "y0", "x1", "y1", "size"))
-    pen = ImageDraw.Draw(frame)
+    wide, high = (y1 - y0, x1 - x0) if r["align"] == "down" else (x1 - x0, y1 - y0)
+    plate, lines = Image.new("RGB", (wide, high), "#" + r["paper"]), r["en"].split("|")
+    pen = ImageDraw.Draw(plate)
     pen.fontmode = "1"
-    pen.rectangle((x0, y0, x1 - 1, y1 - 1), fill="#" + r["paper"])
-    font, lines = ImageFont.truetype(str(FONT), size), r["en"].split("|")
-    top = (y0 + y1 - len(lines) * step(size)) // 2
+    top = (high - len(lines) * step(size)) // 2
+    base = size - 1 if size == 8 else size  # Tiny5 has a deep descent
     for n, s in enumerate(lines):
-        x = x0 + INDENT if r["align"] == "left" else (x0 + x1) // 2
-        pen.text((x, top + n * step(size) + size), s, "#" + r["ink"], font, "ls" if r["align"] == "left" else "ms")
+        x = INDENT if r["align"] == "left" else wide // 2
+        pen.text((x, top + n * step(size) + base), s, "#" + r["ink"], font(size), "ls" if r["align"] == "left" else "ms")
+    frame.paste(plate.transpose(Image.Transpose.ROTATE_270) if r["align"] == "down" else plate, (x0, y0))
 
 
 def preview(folder):
