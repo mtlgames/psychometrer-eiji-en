@@ -1,6 +1,6 @@
 # Psychometrer Eiji English translation
 
-Unofficial English fan translation of **Psychometrer Eiji** (PlayStation, Kodansha, <year>): the source text and tools
+Unofficial English fan translation of **Psychometrer Eiji** (PlayStation, Kodansha, 1999): the source text and tools
 that build the patch.
 
 **Just want to play?** Download the patch from [Releases](../../releases) and follow its README. This repository holds
