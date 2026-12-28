@@ -29,6 +29,15 @@ looked at. Movies (XA.DAT) were not.
 | 0x822A34, 0x832604 | Whiteboard and chart |
 | 0x1A38800, 0x35A934, 0x369CEC | Box label, shop boards |
 
+Redrawn by `tools/gfx.py` (21 images, pairs in `work/gfx/en/`; 0x1D5D7E8 is a second copy of the phone).
+Kept, zoomed to 5-7x and unreadable in the original (brush strokes, characters 4 px high): street signs 0x18EC800,
+0x1A5A000; whiteboards 0x822A34, 0x832604; box label 0x1A38800; notices on the shop stand 0x35A934, 0x369CEC.
+Kept, already Latin letters: shopfront 0x1968800.
+
+## Movies (XA.DAT)
+Japanese inside the pictures, all scenery: door name plates (m16), "no entry" sign (m11), police HQ floor list (m20),
+the title logo (m21, kept per D5). Speech is subtitled: `script/movies.tsv`.
+
 ## Already English (no work)
 Menu labels 0x1FE78D8 (keeps the original typos "Vibrasion", "Illustrastons", "Massages"), GAME OVER 0x1ED3058,
 LOADING 0x1ED40C0, VIBRATION ON/OFF 0x1EF8A78, START/LOAD 0x1F54DC0, item icons 0x1FEFED8, mall signs.

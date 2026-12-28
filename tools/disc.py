@@ -20,6 +20,12 @@ def _sectors(f, lba, size):
 def read_file(name, track=TRACK1):
     """Bytes of a root-directory file (Mode 2 Form 1 files only, not XA.DAT)."""
     with open(track, "rb") as f:
+        return _sectors(f, *find_file(name, track))
+
+
+def find_file(name, track=TRACK1):
+    """(LBA, size in bytes) of a root-directory file."""
+    with open(track, "rb") as f:
         pvd = _sectors(f, 16, 2048)
         lba, size = struct.unpack_from("<I4xI", pvd, 156 + 2)
         d = _sectors(f, lba, size)
@@ -30,7 +36,7 @@ def read_file(name, track=TRACK1):
                 o = (o // 2048 + 1) * 2048
                 continue
             if d[o + 33 : o + 33 + d[o + 32]] == f"{name};1".encode():
-                return _sectors(f, *struct.unpack_from("<I4xI", d, o + 2))
+                return struct.unpack_from("<I4xI", d, o + 2)
             o += n
     raise FileNotFoundError(name)
 

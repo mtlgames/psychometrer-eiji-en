@@ -4,10 +4,10 @@
   "offset": 256788,
   "bytes": 22,
   "jp": "振動設定をしてください",
-  "en": "",
+  "en": "Set the vibration.",
   "box": "vibration",
   "max": 23,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -15,10 +15,10 @@
   "offset": 382368,
   "bytes": 24,
   "jp": "メモリーカード差込口１の",
-  "en": "",
+  "en": "In memory card slot 1,",
   "box": "card",
   "max": 27,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -26,10 +26,10 @@
   "offset": 382396,
   "bytes": 24,
   "jp": "メモリーカード差込口２の",
-  "en": "",
+  "en": "In memory card slot 2,",
   "box": "card",
   "max": 27,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -37,10 +37,10 @@
   "offset": 382424,
   "bytes": 16,
   "jp": "メモリーカードに",
-  "en": "",
+  "en": "the memory card",
   "box": "card",
   "max": 19,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -48,10 +48,10 @@
   "offset": 382444,
   "bytes": 24,
   "jp": "空きブロックがありません",
-  "en": "",
+  "en": "has no free blocks.",
   "box": "card",
   "max": 27,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -59,10 +59,10 @@
   "offset": 382472,
   "bytes": 24,
   "jp": "メモリーカード差込口１に",
-  "en": "",
+  "en": "In memory card slot 1,",
   "box": "card",
   "max": 27,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -70,10 +70,10 @@
   "offset": 382500,
   "bytes": 24,
   "jp": "メモリーカード差込口２に",
-  "en": "",
+  "en": "In memory card slot 2,",
   "box": "card",
   "max": 27,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -81,10 +81,10 @@
   "offset": 382528,
   "bytes": 26,
   "jp": "メモリーカードがありません",
-  "en": "",
+  "en": "there is no memory card.",
   "box": "card",
   "max": 27,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -92,10 +92,10 @@
   "offset": 382556,
   "bytes": 16,
   "jp": "メモリーカードは",
-  "en": "",
+  "en": "the memory card",
   "box": "card",
   "max": 19,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -103,10 +103,10 @@
   "offset": 382576,
   "bytes": 26,
   "jp": "フォーマットされていません",
-  "en": "",
+  "en": "is not formatted.",
   "box": "card",
   "max": 27,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -114,10 +114,10 @@
   "offset": 382604,
   "bytes": 12,
   "jp": "壊れています",
-  "en": "",
+  "en": "is damaged.",
   "box": "card",
   "max": 15,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -125,10 +125,10 @@
   "offset": 382620,
   "bytes": 20,
   "jp": "セーブに失敗しました",
-  "en": "",
+  "en": "Saving failed.",
   "box": "card",
   "max": 23,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -136,10 +136,10 @@
   "offset": 382644,
   "bytes": 20,
   "jp": "ロードに失敗しました",
-  "en": "",
+  "en": "Loading failed.",
   "box": "card",
   "max": 23,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -147,10 +147,10 @@
   "offset": 382668,
   "bytes": 20,
   "jp": "データをセーブ中です",
-  "en": "",
+  "en": "Saving data...",
   "box": "card",
   "max": 23,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -158,10 +158,10 @@
   "offset": 382692,
   "bytes": 18,
   "jp": "データがありません",
-  "en": "",
+  "en": "There is no data.",
   "box": "card",
   "max": 19,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -169,10 +169,10 @@
   "offset": 382712,
   "bytes": 20,
   "jp": "データをロード中です",
-  "en": "",
+  "en": "Loading data...",
   "box": "card",
   "max": 23,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -180,10 +180,10 @@
   "offset": 382736,
   "bytes": 16,
   "jp": "メモリーカードを",
-  "en": "",
+  "en": "The memory card",
   "box": "card",
   "max": 19,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -191,10 +191,10 @@
   "offset": 382756,
   "bytes": 18,
   "jp": "フォーマット中です",
-  "en": "",
+  "en": "is formatting...",
   "box": "card",
   "max": 19,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -202,10 +202,10 @@
   "offset": 382776,
   "bytes": 24,
   "jp": "このデータは壊れています",
-  "en": "",
+  "en": "This data is damaged.",
   "box": "card",
   "max": 27,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -213,10 +213,10 @@
   "offset": 382804,
   "bytes": 26,
   "jp": "フォーマットに失敗しました",
-  "en": "",
+  "en": "Formatting failed.",
   "box": "card",
   "max": 27,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -224,10 +224,10 @@
   "offset": 382832,
   "bytes": 20,
   "jp": "メモリーカード認識中",
-  "en": "",
+  "en": "Checking the card...",
   "box": "card",
   "max": 23,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -235,14 +235,14 @@
   "offset": 382984,
   "bytes": 44,
   "jp": "サイコメトラーＥＩＪＩ（Ａ）　　０話まで終了",
-  "en": "",
+  "en": "PSYCHOMETRER EIJI A 00",
   "box": "save_title",
   "max": 47,
   "dynamic": {
    "slot": 24,
    "episode": 30
   },
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -250,10 +250,10 @@
   "offset": 383032,
   "bytes": 18,
   "jp": "ここまでのプレイを",
-  "en": "",
+  "en": "Save your progress",
   "box": "card",
   "max": 19,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -261,10 +261,10 @@
   "offset": 383052,
   "bytes": 18,
   "jp": "ＳＡＶＥしますか？",
-  "en": "",
+  "en": "up to this point?",
   "box": "card",
   "max": 19,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -272,10 +272,10 @@
   "offset": 383072,
   "bytes": 22,
   "jp": "フォーマットしますか？",
-  "en": "",
+  "en": "Format it now?",
   "box": "card",
   "max": 23,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -283,10 +283,10 @@
   "offset": 383096,
   "bytes": 26,
   "jp": "スロットを選択してください",
-  "en": "",
+  "en": "Please select a slot.",
   "box": "card",
   "max": 27,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -294,10 +294,10 @@
   "offset": 383124,
   "bytes": 24,
   "jp": "データを選択してください",
-  "en": "",
+  "en": "Please select a save.",
   "box": "card",
   "max": 27,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -305,10 +305,10 @@
   "offset": 383152,
   "bytes": 24,
   "jp": "すでにデータが存在します",
-  "en": "",
+  "en": "Data already exists here.",
   "box": "card",
   "max": 27,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -316,10 +316,10 @@
   "offset": 383180,
   "bytes": 30,
   "jp": "上書きしますか？＿はい／いいえ",
-  "en": "",
+  "en": "Replace the data? Yes /  No",
   "box": "card",
   "max": 31,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -327,10 +327,10 @@
   "offset": 383627,
   "bytes": 22,
   "jp": "バイブレーション＿ＯＮ",
-  "en": "",
+  "en": "Vibration ON",
   "box": "vibration",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -338,10 +338,10 @@
   "offset": 383658,
   "bytes": 24,
   "jp": "バイブレーション＿ＯＦＦ",
-  "en": "",
+  "en": "Vibration OFF",
   "box": "vibration",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -349,10 +349,10 @@
   "offset": 383689,
   "bytes": 4,
   "jp": "ＣＤ",
-  "en": "",
+  "en": "CD",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -360,10 +360,10 @@
   "offset": 383720,
   "bytes": 16,
   "jp": "聴覚実験室のカギ",
-  "en": "",
+  "en": "Auditory Lab Key",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -371,10 +371,10 @@
   "offset": 383751,
   "bytes": 14,
   "jp": "ロッカーのカギ",
-  "en": "",
+  "en": "Locker Key",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -382,10 +382,10 @@
   "offset": 383782,
   "bytes": 26,
   "jp": "石黒殺害に用いられたナイフ",
-  "en": "",
+  "en": "Knife That Killed Ishiguro",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -393,10 +393,10 @@
   "offset": 383813,
   "bytes": 18,
   "jp": "証拠品保管室のカギ",
-  "en": "",
+  "en": "Evidence Room Key",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -404,10 +404,10 @@
   "offset": 383844,
   "bytes": 26,
   "jp": "メビウスリングを描いたメモ",
-  "en": "",
+  "en": "Mobius Ring Sketch",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -415,10 +415,10 @@
   "offset": 383875,
   "bytes": 18,
   "jp": "石黒と加害者の写真",
-  "en": "",
+  "en": "Photos: Ishiguro & Killer",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -426,10 +426,10 @@
   "offset": 383906,
   "bytes": 8,
   "jp": "雑巾の水",
-  "en": "",
+  "en": "Mop Water",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -437,10 +437,10 @@
   "offset": 383937,
   "bytes": 26,
   "jp": "コンピュータールームのカギ",
-  "en": "",
+  "en": "Computer Room Key",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -448,10 +448,10 @@
   "offset": 383968,
   "bytes": 26,
   "jp": "クラブ・ジョーカーの会員証",
-  "en": "",
+  "en": "Club Joker Membership Card",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -459,10 +459,10 @@
   "offset": 383999,
   "bytes": 12,
   "jp": "頼まれた荷物",
-  "en": "",
+  "en": "Boutique Package",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -470,10 +470,10 @@
   "offset": 384030,
   "bytes": 12,
   "jp": "喫茶店のカギ",
-  "en": "",
+  "en": "Cafe Key",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -481,10 +481,10 @@
   "offset": 384061,
   "bytes": 24,
   "jp": "中華料理店で見つけた資料",
-  "en": "",
+  "en": "File From the Restaurant",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -492,10 +492,10 @@
   "offset": 384092,
   "bytes": 16,
   "jp": "入力装置のヒント",
-  "en": "",
+  "en": "Input Device Hint",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -503,10 +503,10 @@
   "offset": 384123,
   "bytes": 12,
   "jp": "下水道のカギ",
-  "en": "",
+  "en": "Sewer Key",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -514,10 +514,10 @@
   "offset": 384154,
   "bytes": 20,
   "jp": "ＤーＴＯＷＮへのカギ",
-  "en": "",
+  "en": "Key to D-TOWN",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -525,10 +525,10 @@
   "offset": 384185,
   "bytes": 12,
   "jp": "カードキー１",
-  "en": "",
+  "en": "Key Card 1",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -536,10 +536,10 @@
   "offset": 384216,
   "bytes": 12,
   "jp": "カードキー２",
-  "en": "",
+  "en": "Key Card 2",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -547,10 +547,10 @@
   "offset": 384247,
   "bytes": 12,
   "jp": "カードキー３",
-  "en": "",
+  "en": "Key Card 3",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -558,10 +558,10 @@
   "offset": 384278,
   "bytes": 12,
   "jp": "カードキー４",
-  "en": "",
+  "en": "Key Card 4",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -569,10 +569,10 @@
   "offset": 384309,
   "bytes": 4,
   "jp": "紙袋",
-  "en": "",
+  "en": "Paper Bag",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -580,10 +580,10 @@
   "offset": 384340,
   "bytes": 24,
   "jp": "６５４２１３と書かれた紙",
-  "en": "",
+  "en": "Paper Marked 654213",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -591,10 +591,10 @@
   "offset": 384371,
   "bytes": 24,
   "jp": "コントロールルームのカギ",
-  "en": "",
+  "en": "Control Room Key",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -602,10 +602,10 @@
   "offset": 384402,
   "bytes": 6,
   "jp": "ＰＨＳ",
-  "en": "",
+  "en": "PHS",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -613,10 +613,10 @@
   "offset": 384433,
   "bytes": 28,
   "jp": "石黒から送られたビデオテープ",
-  "en": "",
+  "en": "Videotape From Ishiguro",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -624,10 +624,10 @@
   "offset": 384464,
   "bytes": 28,
   "jp": "石黒から綾香へ送られたカード",
-  "en": "",
+  "en": "Ishiguro's Card to Ayaka",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -635,10 +635,10 @@
   "offset": 384495,
   "bytes": 24,
   "jp": "石黒が持っていたハンカチ",
-  "en": "",
+  "en": "Ishiguro's Handkerchief",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -646,10 +646,10 @@
   "offset": 384526,
   "bytes": 16,
   "jp": "恵美からの置手紙",
-  "en": "",
+  "en": "Note From Emi",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -657,10 +657,10 @@
   "offset": 384557,
   "bytes": 8,
   "jp": "携帯電話",
-  "en": "",
+  "en": "Cell Phone",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -668,10 +668,10 @@
   "offset": 384588,
   "bytes": 12,
   "jp": "回復ドリンク",
-  "en": "",
+  "en": "Recovery Drink",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -679,10 +679,10 @@
   "offset": 384619,
   "bytes": 28,
   "jp": "白ジャム（みんなに嫌われる）",
-  "en": "",
+  "en": "White Jam (Nobody likes it)",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -690,10 +690,10 @@
   "offset": 384650,
   "bytes": 10,
   "jp": "セーラー服",
-  "en": "",
+  "en": "Sailor Uniform",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -701,10 +701,10 @@
   "offset": 384681,
   "bytes": 4,
   "jp": "制服",
-  "en": "",
+  "en": "Police Uniform",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -712,10 +712,10 @@
   "offset": 384712,
   "bytes": 4,
   "jp": "お茶",
-  "en": "",
+  "en": "Tea",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -723,10 +723,10 @@
   "offset": 384743,
   "bytes": 20,
   "jp": "キング・オブ・キムチ",
-  "en": "",
+  "en": "King of Kimchi",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -734,10 +734,10 @@
   "offset": 384774,
   "bytes": 4,
   "jp": "封筒",
-  "en": "",
+  "en": "Envelope",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -745,10 +745,10 @@
   "offset": 384805,
   "bytes": 2,
   "jp": "？",
-  "en": "",
+  "en": "?",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -756,10 +756,10 @@
   "offset": 384836,
   "bytes": 2,
   "jp": "？",
-  "en": "",
+  "en": "?",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -767,10 +767,10 @@
   "offset": 384867,
   "bytes": 2,
   "jp": "？",
-  "en": "",
+  "en": "?",
   "box": "item",
   "max": 30,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -778,10 +778,10 @@
   "offset": 384976,
   "bytes": 26,
   "jp": "正常なデータではありません",
-  "en": "",
+  "en": "Invalid data",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -789,10 +789,10 @@
   "offset": 385009,
   "bytes": 12,
   "jp": "１話まで終了",
-  "en": "",
+  "en": "Episode 1 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -800,10 +800,10 @@
   "offset": 385042,
   "bytes": 12,
   "jp": "２話まで終了",
-  "en": "",
+  "en": "Episode 2 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -811,10 +811,10 @@
   "offset": 385075,
   "bytes": 12,
   "jp": "３話まで終了",
-  "en": "",
+  "en": "Episode 3 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -822,10 +822,10 @@
   "offset": 385108,
   "bytes": 12,
   "jp": "４話まで終了",
-  "en": "",
+  "en": "Episode 4 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -833,10 +833,10 @@
   "offset": 385141,
   "bytes": 12,
   "jp": "５話まで終了",
-  "en": "",
+  "en": "Episode 5 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -844,10 +844,10 @@
   "offset": 385174,
   "bytes": 12,
   "jp": "６話まで終了",
-  "en": "",
+  "en": "Episode 6 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -855,10 +855,10 @@
   "offset": 385207,
   "bytes": 12,
   "jp": "？話まで終了",
-  "en": "",
+  "en": "Episode ? Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -866,10 +866,10 @@
   "offset": 385240,
   "bytes": 12,
   "jp": "７話まで終了",
-  "en": "",
+  "en": "Episode 7 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -877,10 +877,10 @@
   "offset": 385273,
   "bytes": 12,
   "jp": "８話まで終了",
-  "en": "",
+  "en": "Episode 8 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -888,10 +888,10 @@
   "offset": 385306,
   "bytes": 12,
   "jp": "９話まで終了",
-  "en": "",
+  "en": "Episode 9 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -899,10 +899,10 @@
   "offset": 385339,
   "bytes": 14,
   "jp": "１１話まで終了",
-  "en": "",
+  "en": "Episode 11 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -910,10 +910,10 @@
   "offset": 385372,
   "bytes": 14,
   "jp": "１２話まで終了",
-  "en": "",
+  "en": "Episode 12 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -921,10 +921,10 @@
   "offset": 385405,
   "bytes": 14,
   "jp": "１３話まで終了",
-  "en": "",
+  "en": "Episode 13 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -932,10 +932,10 @@
   "offset": 385438,
   "bytes": 14,
   "jp": "１６話まで終了",
-  "en": "",
+  "en": "Episode 16 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -943,10 +943,10 @@
   "offset": 385471,
   "bytes": 14,
   "jp": "１４話まで終了",
-  "en": "",
+  "en": "Episode 14 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -954,10 +954,10 @@
   "offset": 385504,
   "bytes": 14,
   "jp": "１５話まで終了",
-  "en": "",
+  "en": "Episode 15 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -965,10 +965,10 @@
   "offset": 385537,
   "bytes": 14,
   "jp": "１７話まで終了",
-  "en": "",
+  "en": "Episode 17 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -976,10 +976,10 @@
   "offset": 385570,
   "bytes": 14,
   "jp": "１８話まで終了",
-  "en": "",
+  "en": "Episode 18 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -987,10 +987,10 @@
   "offset": 385603,
   "bytes": 14,
   "jp": "１９話まで終了",
-  "en": "",
+  "en": "Episode 19 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -998,10 +998,10 @@
   "offset": 385636,
   "bytes": 14,
   "jp": "２０話まで終了",
-  "en": "",
+  "en": "Episode 20 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1009,10 +1009,10 @@
   "offset": 385669,
   "bytes": 14,
   "jp": "２１話まで終了",
-  "en": "",
+  "en": "Episode 21 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1020,10 +1020,10 @@
   "offset": 385702,
   "bytes": 12,
   "jp": "？話まで終了",
-  "en": "",
+  "en": "Episode ? Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1031,10 +1031,10 @@
   "offset": 385735,
   "bytes": 14,
   "jp": "２２話まで終了",
-  "en": "",
+  "en": "Episode 22 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1042,10 +1042,10 @@
   "offset": 385768,
   "bytes": 14,
   "jp": "２３話まで終了",
-  "en": "",
+  "en": "Episode 23 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1053,10 +1053,10 @@
   "offset": 385801,
   "bytes": 14,
   "jp": "２４話まで終了",
-  "en": "",
+  "en": "Episode 24 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1064,10 +1064,10 @@
   "offset": 385834,
   "bytes": 14,
   "jp": "２５話まで終了",
-  "en": "",
+  "en": "Episode 25 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1075,10 +1075,10 @@
   "offset": 385867,
   "bytes": 14,
   "jp": "２６話まで終了",
-  "en": "",
+  "en": "Episode 26 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1086,10 +1086,10 @@
   "offset": 385900,
   "bytes": 14,
   "jp": "２７話まで終了",
-  "en": "",
+  "en": "Episode 27 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1097,10 +1097,10 @@
   "offset": 385933,
   "bytes": 14,
   "jp": "２８話まで終了",
-  "en": "",
+  "en": "Episode 28 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1108,10 +1108,10 @@
   "offset": 385966,
   "bytes": 14,
   "jp": "２９話まで終了",
-  "en": "",
+  "en": "Episode 29 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1119,10 +1119,10 @@
   "offset": 385999,
   "bytes": 14,
   "jp": "３０話まで終了",
-  "en": "",
+  "en": "Episode 30 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1130,10 +1130,10 @@
   "offset": 386032,
   "bytes": 14,
   "jp": "３１話まで終了",
-  "en": "",
+  "en": "Episode 31 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1141,10 +1141,10 @@
   "offset": 386065,
   "bytes": 14,
   "jp": "３２話まで終了",
-  "en": "",
+  "en": "Episode 32 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1152,10 +1152,10 @@
   "offset": 386098,
   "bytes": 14,
   "jp": "１０話まで終了",
-  "en": "",
+  "en": "Episode 10 Clear",
   "box": "progress",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1163,10 +1163,10 @@
   "offset": 386131,
   "bytes": 12,
   "jp": "１モノローグ",
-  "en": "",
+  "en": "1 Monologue",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1174,10 +1174,10 @@
   "offset": 386164,
   "bytes": 12,
   "jp": "２モノローグ",
-  "en": "",
+  "en": "2 Monologue",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1185,10 +1185,10 @@
   "offset": 386197,
   "bytes": 6,
   "jp": "３発端",
-  "en": "",
+  "en": "3 The Beginning",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1196,10 +1196,10 @@
   "offset": 386230,
   "bytes": 6,
   "jp": "４凶兆",
-  "en": "",
+  "en": "4 Ill Omen",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1207,10 +1207,10 @@
   "offset": 386263,
   "bytes": 6,
   "jp": "５綾香",
-  "en": "",
+  "en": "5 Ayaka",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1218,10 +1218,10 @@
   "offset": 386296,
   "bytes": 8,
   "jp": "６ナイフ",
-  "en": "",
+  "en": "6 The Knife",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1229,10 +1229,10 @@
   "offset": 386329,
   "bytes": 14,
   "jp": "７ビデオレター",
-  "en": "",
+  "en": "7 Video Letter",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1240,10 +1240,10 @@
   "offset": 386362,
   "bytes": 16,
   "jp": "８メビウスリング",
-  "en": "",
+  "en": "8 Mobius Ring",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1251,10 +1251,10 @@
   "offset": 386395,
   "bytes": 10,
   "jp": "９無法の街",
-  "en": "",
+  "en": "9 Lawless Town",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1262,10 +1262,10 @@
   "offset": 386428,
   "bytes": 20,
   "jp": "１０Ｄ－ＴＯＷＮ潜入",
-  "en": "",
+  "en": "10 Into D-TOWN",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1273,10 +1273,10 @@
   "offset": 386461,
   "bytes": 8,
   "jp": "１１追跡",
-  "en": "",
+  "en": "11 Pursuit",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1284,10 +1284,10 @@
   "offset": 386494,
   "bytes": 8,
   "jp": "１２休息",
-  "en": "",
+  "en": "12 A Rest",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1295,10 +1295,10 @@
   "offset": 386527,
   "bytes": 6,
   "jp": "１３傷",
-  "en": "",
+  "en": "13 Scars",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1306,10 +1306,10 @@
   "offset": 386560,
   "bytes": 4,
   "jp": "１４",
-  "en": "",
+  "en": "14",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1317,10 +1317,10 @@
   "offset": 386593,
   "bytes": 12,
   "jp": "１５決戦前夜",
-  "en": "",
+  "en": "15 Eve of Battle",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1328,10 +1328,10 @@
   "offset": 386626,
   "bytes": 20,
   "jp": "１６クラブジョーカー",
-  "en": "",
+  "en": "16 Club Joker",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1339,10 +1339,10 @@
   "offset": 386659,
   "bytes": 8,
   "jp": "１７困惑",
-  "en": "",
+  "en": "17 Bewilderment",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1350,10 +1350,10 @@
   "offset": 386692,
   "bytes": 16,
   "jp": "１８テープの秘密",
-  "en": "",
+  "en": "18 Tape's Secret",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1361,10 +1361,10 @@
   "offset": 386725,
   "bytes": 8,
   "jp": "１９疑惑",
-  "en": "",
+  "en": "19 Suspicion",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1372,10 +1372,10 @@
   "offset": 386758,
   "bytes": 8,
   "jp": "２０襲撃",
-  "en": "",
+  "en": "20 Ambush",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1383,10 +1383,10 @@
   "offset": 386791,
   "bytes": 14,
   "jp": "２１少女探偵団",
-  "en": "",
+  "en": "21 Girl Detectives",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1394,10 +1394,10 @@
   "offset": 386824,
   "bytes": 8,
   "jp": "２２追撃",
-  "en": "",
+  "en": "22 The Chase",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1405,10 +1405,10 @@
   "offset": 386857,
   "bytes": 8,
   "jp": "２３不覚",
-  "en": "",
+  "en": "23 Off Guard",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1416,10 +1416,10 @@
   "offset": 386890,
   "bytes": 8,
   "jp": "２４憔悴",
-  "en": "",
+  "en": "24 Exhaustion",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1427,10 +1427,10 @@
   "offset": 386923,
   "bytes": 8,
   "jp": "２５逆転",
-  "en": "",
+  "en": "25 Turnabout",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1438,10 +1438,10 @@
   "offset": 386956,
   "bytes": 8,
   "jp": "２６不安",
-  "en": "",
+  "en": "26 Anxiety",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1449,10 +1449,10 @@
   "offset": 386989,
   "bytes": 10,
   "jp": "２７兄と妹",
-  "en": "",
+  "en": "27 Brother, Sister",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1460,10 +1460,10 @@
   "offset": 387022,
   "bytes": 8,
   "jp": "２８綾香",
-  "en": "",
+  "en": "28 Ayaka",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1471,10 +1471,10 @@
   "offset": 387055,
   "bytes": 8,
   "jp": "２９救出",
-  "en": "",
+  "en": "29 The Rescue",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1482,10 +1482,10 @@
   "offset": 387088,
   "bytes": 8,
   "jp": "３０恵美",
-  "en": "",
+  "en": "30 Emi",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1493,10 +1493,10 @@
   "offset": 387121,
   "bytes": 12,
   "jp": "３１絶体絶命",
-  "en": "",
+  "en": "31 Cornered",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1504,10 +1504,10 @@
   "offset": 387154,
   "bytes": 16,
   "jp": "３２エピローグ１",
-  "en": "",
+  "en": "32 Epilogue 1",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1515,10 +1515,10 @@
   "offset": 387187,
   "bytes": 16,
   "jp": "３３エピローグ２",
-  "en": "",
+  "en": "33 Epilogue 2",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1526,10 +1526,10 @@
   "offset": 387220,
   "bytes": 14,
   "jp": "３４福島ミツコ",
-  "en": "",
+  "en": "Mitsuko Fukushima",
   "box": "chapter",
   "max": 32,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1537,10 +1537,10 @@
   "offset": 387360,
   "bytes": 4,
   "jp": "はい",
-  "en": "",
+  "en": "Yes",
   "box": "toggle",
   "max": 7,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1548,10 +1548,10 @@
   "offset": 387368,
   "bytes": 6,
   "jp": "いいえ",
-  "en": "",
+  "en": "No",
   "box": "toggle",
   "max": 7,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1559,10 +1559,10 @@
   "offset": 387376,
   "bytes": 4,
   "jp": "ＯＮ",
-  "en": "",
+  "en": "ON",
   "box": "toggle",
   "max": 7,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1570,10 +1570,10 @@
   "offset": 387384,
   "bytes": 6,
   "jp": "ＯＦＦ",
-  "en": "",
+  "en": "OFF",
   "box": "toggle",
   "max": 7,
-  "status": "todo",
+  "status": "done",
   "notes": ""
  }
 ]

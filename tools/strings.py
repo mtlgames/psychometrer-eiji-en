@@ -9,7 +9,8 @@ from dataclasses import dataclass
 from disc import ROOT, read_file
 from tbl import Table
 
-GROUP4_TABLE, GROUP4_BASE = 0x40334, 0x361C - 214
+GROUP4_TABLE, GROUP4_LBA = 0x40334, 0x361C
+GROUP4_BASE = GROUP4_LBA - 214  # DATA.DAT starts at sector 214
 SCRIPT, SCRIPT_SIZE, COUNT = 0x10220, 0xB3B0, 36
 GLYPH = -1
 # Total bytes consumed, including the opcode. 04 and 15 have counted operands.

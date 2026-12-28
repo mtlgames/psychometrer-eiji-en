@@ -4,12 +4,13 @@
   "offset": 1132,
   "bytes": 42,
   "jp": "{color:01}キング・オブ・キムチ{color:00}を{br}手に入れた！！{br}",
-  "en": "",
+  "en": "Got the {color:01}King of Kimchi{color:00}!",
   "box": "dialogue",
   "max": null,
   "label": 1,
   "message": 1125,
-  "status": "todo",
-  "notes": ""
+  "status": "done",
+  "notes": "",
+  "speaker": "Eiji"
  }
 ]

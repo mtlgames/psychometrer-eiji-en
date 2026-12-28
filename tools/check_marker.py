@@ -17,7 +17,7 @@ from pool import run_cmd, run_pool
 
 OUT = ROOT / "work/qa/marker"
 PY = [sys.executable, "-X", "utf8"]
-CUE = ROOT / "build" / build.SHEET
+CUE = build.MARKER / build.SHEET
 VIEW = ["s10_272A", "s10_0FCF", "s10_31CF", "s10_5413"]
 
 
@@ -125,7 +125,7 @@ def verify_shots(rows):
 
 def main():
     subprocess.run([*PY, "tools/extract.py", "check"], check=True)
-    build.build()
+    build.build(marker=True)
     track = CUE.parent / build.IMAGE
     if pairs("[EB14]") not in read_file("SLPS_018.69", track) or pairs("[272A]") not in read_file("DATA.DAT", track):
         raise SystemExit("marker bytes missing from rebuilt disc")

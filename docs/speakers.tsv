@@ -1,0 +1,100 @@
+id	name	notes
+01	Eiji	Eiji Asuma, neutral. Also used for captions (things he examines, "got item", choice prompts). NOT Eiji at s14_08BC: Arikawa's line
+02	Eiji	angry, shouting, straining
+03	Eiji	puzzled, surprised. NOT Eiji at s10_177D: Shima's line
+04	Eiji	serious; also carries reports he reads aloud in s25 and s30
+05	Eiji	embarrassed, uneasy, dizzy after a reading
+06	Eiji	deadpan, appalled
+07	Shima	Ryoko Shima, neutral. Also captions, "got item", the police database text in s19
+08	Shima	furious
+09	Shima	surprised, sharp question
+0A	Shima	thinking; also carries documents she reads in s19 and s29. NOT Shima at s14_1D98: the waitress's line (62)
+0B	Shima	worried, sad, gloomy
+0C	Shima	blushing: drunk (s13), fake-seductive to Haneyama (s11), pleading (s29)
+0D	Shima	demonic grin (tea prank, hair tonic gag, s28 gag)
+0E	Shima	eyes shut, simmering anger, forced politeness
+0F	Emi	Emi Asuma, blue top, cheerful. Also captions in s05 and the vibration prompt in s00
+10	Emi	shouting
+11	Emi	scolding, surprised
+12	Emi	sad, shy, looking aside
+13	Emi	worried
+14	Ayaka	Ayaka Ishiguro, purple sweater, neutral or cheerful. Also the answering-machine message at s01_14B4
+15	Ayaka	shouting, indignant
+16	Ayaka	surprised, curious
+17	Ayaka	holding back tears
+18	Ayaka	downcast; weak and wounded in s26 and s28
+19	Ayaka	sad smile, tearful
+1A	Arikawa	Saki Arikawa, neutral. Polite "good" persona until s27
+1B	Arikawa	surprised
+1C	Arikawa	gentle, smiling; the confession narration in s33
+1D	Arikawa	sad, frail; also after her arrest in s31
+1E	Arikawa	villain face (King of Killers): only from s27_10A8 on
+1F	Arikawa	shaken, tense; worried about Ayaka in s24, startled by Araki in s31
+20	Araki	Kazuya Araki, neutral
+21	Araki	surprised, strained; hostile in s25, coughing blood in s31
+22	Araki	explaining, serious; calm resolve in s31
+23	Araki	wry smile
+24	Araki	profile, hostile: only after he shows himself as the enemy (s23)
+25	Araki	profile, angry (s23, s25)
+27	Ishiguro	Kenjiro Ishiguro, Ayaka's brother, alive only in s01
+28	Ishiguro	rueful (s01)
+29	Haneyama	Inspector Haneyama, neutral or suspicious
+2A	Haneyama	sarcastic, grumbling
+2B	Haneyama	roaring
+2C	Haneyama	flustered by Shima's flirting (s11)
+2D	Akasaka	Detective Akasaka, Shima's correct, polite subordinate
+2E	Akasaka	uneasy or surprised
+2F	Yusuke	Yusuke Kasai, Eiji's bookish best friend
+30	Yusuke	doubtful
+31	Yusuke	put out; lost in his own fantasy (s12)
+32	Toru	Eiji's friend, boss of a street gang; ponytail
+33	Toru	smirking or surprised
+34	Punk	the thug with skull earrings (long orange hair, bandanna) who pesters Emi in s01 and attacks Eiji again in s16
+35	Jack	owner-cook of the Chinese restaurant. Tag him "Cook" if a tag is ever shown before s34_12CF (spoiler); dies in s11
+36	Queen	owner of the cafe ("Mama"). Tag her "Cafe Owner" if a tag is ever shown before s34_1301 (spoiler)
+37	Queen	when the control music starts (s24)
+38	Waitress	Club Joker hostess with bangs: greets guests and hints at drugs
+39	Waitress	same hostess, blank red eyes: brainwashed, only "..." (s14)
+3A	Policeman	uniformed officer, several different men: Shibuya station caller on the answering machine (s01), officers at the scene (s02, s11), junior sorting files (s13)
+3B	Detective	plainclothes man at the crime scene who sums up victim and killer (s02 only)
+3C	Detective	veteran in a light shirt, calls himself an eternal Assistant Inspector; was fond of Ishiguro (s04, s05, s19)
+3D	Forensics	senior forensics officer in a police cap, face hidden; fatherly to Shima (s02, s04, s13, s19)
+3E	Clerk	cosmetics shop clerk, short silver-blue hair, calm and serious
+3F	Clerk	CD shop girl, cheerful part-timer with ribbons
+40	Clerk	boutique clerk with hoop earrings, breezy gossip
+41	Jeweler	jewelry shop clerk: a man who talks in camp feminine speech and flirts with Eiji
+42	Clubber	club guest, long wavy hair and goatee, slick seducer
+43	Clubber	club guest, fat, pale hair, thick red lips, but male speech (ore); silly
+44	Clubber	club guest, slicked-back hair, bored pick-up artist
+45	Clubber	club guest, girl with purple lipstick; gives the "of Killers" clue
+46	Customer	big man in a knit cap and round sunglasses, wanders the D-TOWN shops
+47	Customer	purple-haired visual-kei narcissist
+48	Customer	girl browsing the D-TOWN shops; same face is a passer-by in Shibuya at s24_062F
+49	Customer	gruff middle-aged man in sunglasses, enka fan
+4A	Customer	curly-haired joker with sideburns
+4B	Policewoman	junior officer with pink hairclips, cute and unintentionally (?) cutting
+4C	Sawaki	Akira Sawaki, the wanted serial bomber; s33 only, big reveal
+4D	Classmate	boy with long hair and the foreign video (s18)
+4E	Classmate	boy with spiky reddish hair (s18)
+4F	Classmate	grinning boy who explains PAL (s18)
+50	Ayaka	school uniform, neutral (s18)
+52	Ayaka	school uniform, realising (s18)
+54	Ayaka	school uniform, depressed (s18)
+56	Emi	at home, bare neck: cheerful (s15, s21)
+57	Emi	at home: shouting; on the phone in s24
+58	Emi	at home: worried, surprised; rescued in s27
+59	Emi	at home: looking aside, shy; drugged in s27
+5A	Emi	at home: relieved or pleading (s15, s27)
+5B	Fukushima	man disguised as a policewoman, called Micchan by Shima (s05 only). Two voices without any marker: panicky male thoughts ("boku") and fake ladylike speech aloud; also captions while you play him
+5C	Customer	red-haired man caught buying cosmetics (s16)
+5D	Waitress	twin sisters who reopen the Chinese restaurant as Ryuen, same portrait: one speaks standard Japanese, the other stage-Chinese Japanese (s16)
+5E	Passer-by	young man with a backwards cap in Shibuya who saw the girls (s24)
+60	Customer	dandy in black sunglasses, broke from buying clothes (s16)
+62	Waitress	Club Joker waitress, long hair, winking; also speaks s14_1D98, where Shima's portrait is shown
+63	Detective	grey-haired detective with a cigarette, teases Shima (s06 only)
+64	Customer	woman in the cafe, hooked on its coffee (s10)
+65	Boyfriend	apologising young man in the cafe (s10)
+66	Girlfriend	tanned young woman scolding him (s10)
+67	Salaryman	bald man with glasses reading the paper in the cafe (s10)
+68	Customer	quiet admirer of the cafe owner (s10)
+69	Customer	red-haired slacker in the cafe (s10)

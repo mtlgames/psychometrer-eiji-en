@@ -4,9 +4,10 @@ import re
 import struct
 import subprocess
 
+import layout
 from disc import ROOT
 from letters import font
-from strings import COUNT, SCRIPT, SCRIPT_SIZE, instructions, script, script_offset, targets
+from strings import COUNT, GROUP4_LBA, GROUP4_TABLE, SCRIPT, SCRIPT_SIZE, instructions, script, script_offset, targets
 
 MARKERS = ROOT / "work/marker"
 COMMAND = re.compile(r"\{(color|speed):([0-9A-F]{2})\}")
@@ -26,9 +27,10 @@ def pairs(text):
 
 def encode(text):
     out = bytearray()
-    for i, line in enumerate(text.split("\n")):
-        if i:
-            out.append(13)
+    for i, line in enumerate(re.split("([\n\f])", text)):
+        if i % 2:
+            out.append(13 if line == "\n" else 12)  # 0C waits for a button and clears the page
+            continue
         start = 0
         for m in COMMAND.finditer(line):
             out.extend(pairs(line[start:m.start()]))
@@ -115,8 +117,8 @@ def stress_rows(rows, buf):
     return result
 
 
-def relocate(buf, rows):
-    """Return the rebuilt chunk tail and a mapping for the debug viewer."""
+def relocate(buf, rows, grow=False):
+    """Return the rebuilt chunk tail and a mapping for the debug viewer. grow: may outgrow its original sectors."""
     labels = targets(buf)
     base = labels[0]
     end = list(instructions(buf, base, len(buf), len(labels), last=True))[-1][1]
@@ -146,12 +148,59 @@ def relocate(buf, rows):
         struct.pack_into("<I", out, p, mapping[old] - base)
     if targets(out) != [mapping[p] for p in labels]:
         raise ValueError("label relocation failed")
-    if len(out) > min(SCRIPT_SIZE, len(buf)):
-        raise ValueError(f'script needs {len(out)} bytes, capacity {len(buf)}')
-    return out.ljust(len(buf), b"\0"), mapping
+    capacity = SCRIPT_SIZE if grow else min(SCRIPT_SIZE, len(buf))
+    if len(out) > capacity:
+        raise ValueError(f'script needs {len(out)} bytes, capacity {capacity}')
+    return out if grow else out.ljust(len(buf), b"\0"), mapping
+
+
+def english(row):
+    """The row's shipped text in encode() form, an [id] tag while it has none."""
+    if not row["en"]:
+        return "[" + row["id"][-4:] + "]"
+    return layout.lay_out(row["en"]) if row["box"] == "dialogue" else row["en"]
+
+
+def patch_english(tree, lba):
+    """Write `en` into the tree. Group 4 no longer fits its sectors, so it moves to SCRIPT.DAT at `lba`: the EXE
+    holds one sector table per group (relative to a constant), so new table values are the whole change."""
+    exe_path, dat_path = tree / "SLPS_018.69", tree / "DATA.DAT"
+    data = bytearray(dat_path.read_bytes())
+    (tree / "letters.bin").write_bytes(font())
+    subprocess.run([ROOT / "tools/armips/armips.exe", ROOT / "tools/english.asm", "-erroronwarning"],
+                   cwd=tree, check=True)
+    exe = bytearray(exe_path.read_bytes())
+    for row in json.loads((ROOT / "script/system.json").read_text(encoding="utf8")):
+        a, length = row["offset"], row["max"] + 1
+        if row["box"] == "save_title":
+            continue  # phase 7: fixed store offsets in the save code (docs/re/text.md)
+        payload = encode(english(row))
+        if len(payload) >= length:
+            raise ValueError(f'{row["id"]}: slot exceeded')
+        exe[a:a+length] = payload.ljust(length, b"\0")
+    moved, view, sectors = bytearray(), {}, []
+    for n in range(COUNT):
+        rows = json.loads((ROOT / f"script/s{n:02}.json").read_text(encoding="utf8"))
+        start = script_offset(exe, n)
+        tail, mapping = relocate(script(data, exe, n), [(r, encode(english(r))) for r in rows], grow=True)
+        sectors.append(len(moved) // 2048)
+        moved += data[start:start+SCRIPT] + tail
+        moved += bytes(-len(moved) % 2048)
+        for r in rows:
+            view[r["id"]] = [mapping.get(r["message"]), mapping[r["offset"]], mapping[r["offset"] + r["bytes"]]]
+    sectors.append(len(moved) // 2048)
+    first, last = script_offset(exe, 0), script_offset(exe, COUNT - 1)
+    last += SCRIPT + len(script(data, exe, COUNT - 1))
+    data[first:last] = bytes(last - first)  # nothing may still read the old copy
+    struct.pack_into(f"<{COUNT+1}I", exe, GROUP4_TABLE, *(lba - GROUP4_LBA + s for s in sectors))
+    (tree / "SCRIPT.DAT").write_bytes(moved)
+    (ROOT / "work/view_en.json").write_text(json.dumps(view), encoding="utf8")
+    exe_path.write_bytes(exe)
+    dat_path.write_bytes(data)
 
 
 def patch(tree):
+    """The phase 5 marker disc."""
     exe_path, dat_path = tree / "SLPS_018.69", tree / "DATA.DAT"
     data = bytearray(dat_path.read_bytes())
     (tree / "letters.bin").write_bytes(font())

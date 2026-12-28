@@ -4,38 +4,41 @@
   "offset": 1090,
   "bytes": 82,
   "jp": "荒木、あの男がＫＯＫなら、{br}クラブ・ジョーカーにいるはず。{br}……待ってなさい、荒木。",
-  "en": "",
+  "en": "If that man, Araki, is KOK, he should be at Club Joker. ...Just you wait, Araki.",
   "box": "dialogue",
   "max": null,
   "label": 1,
   "message": 1083,
-  "status": "todo",
-  "notes": ""
+  "status": "done",
+  "notes": "",
+  "speaker": "Shima"
  },
  {
   "id": "s22_04BD",
   "offset": 1213,
   "bytes": 51,
   "jp": "早く荒木を追わないと！{br}今は戻っている時間はないわ！",
-  "en": "",
+  "en": "I have to hurry after Araki! There's no time to go back now!",
   "box": "dialogue",
   "max": null,
   "label": 2,
   "message": 1206,
-  "status": "todo",
-  "notes": ""
+  "status": "done",
+  "notes": "",
+  "speaker": "Shima"
  },
  {
   "id": "s22_0513",
   "offset": 1299,
   "bytes": 68,
   "jp": "いよいよご対面ね。{br}……でもアタシにできるの？{br}荒木を撃つことが……。",
-  "en": "",
+  "en": "Face to face at last. ...But can I really do it? Can I shoot Araki...?",
   "box": "dialogue",
   "max": null,
   "label": 3,
   "message": 1296,
-  "status": "todo",
-  "notes": ""
+  "status": "done",
+  "notes": "",
+  "speaker": "Shima"
  }
 ]
