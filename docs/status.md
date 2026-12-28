@@ -3,7 +3,13 @@
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
 - **Phase:** 8. QA in the emulator (not started). Phase 7 done 2026-12-29: `python -X utf8 tools/check_build.py` exit 0,
-  smoke 0, Track 1 SHA-1 `699601ab606f00fb40de98ea5c70a3bc79a48f00`.
+  smoke 0, Track 1 SHA-1 `35506cbfbbe8f439a4b432605de6415debdf39f8` (builds are now repeatable).
+- **Phase 7 review fixes (2026-12-29):** 18 messages that share a screen are composed together (`layout.compose`;
+  the three s06 pairs seen on a cold boot, the other 15 checked by the layout rule only). `tools/check.py` (pre-commit)
+  now builds and checks the disc: files equal a fresh remake from the original, readback through the EXE tables, box
+  gate, kana scan. Its box gate reads shots in `work/qa/marker/`: in a fresh clone run `tools/check_marker.py` once
+  first. Marker save title proves slot C, episode 12. Save list takes 20 letters: chapters 18 and 34 are full.
+  s27 stays `27 Sibling Bond` (21 letters).
 - **Phase 7:** text, 24 redrawn pictures, staff roll and memory card title are in the build; movie subtitles and sign
   overlays are drawn at run time (`tools/moviesub.py`, docs/re/text.md §Movies). `tools/tour_movies.py`: 205 shots over
   the 20 movies with text, all taken; m16, m20, m21 sheets looked at. Mid-scene movie loading seen on m01-m03.
@@ -51,7 +57,6 @@ Updated at the end of every session. Keep it to what the next session needs; his
   3. Look at: the two-line wrap of "Signs: Hostess Bar, China Pub, Great Deals" (one word on line 2).
   4. A text edit re-opens its chapter's story verdict: `batches.py chapters`, `qa_gate.py init`, `tools/review.py
      story`, `qa_gate.py verdict`. Chapter files don't show where a choice leads (phase 6 review, Minor 3).
-- **Chapter titles (18-letter field):** `18 Tape's Secret` has no article; chapter 34 is `Mitsuko Fukushima`, no number.
 - **Open questions:** normal use of EXE chapter labels unknown (measured by a forced save-list index). s19_21AB, s25_0616
   and s31_0510 appear unreachable by control flow. Movie lines marked `?` in `script/movies.tsv` need a listener.
   Staff names without a published romanization are guesses.

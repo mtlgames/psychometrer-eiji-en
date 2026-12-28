@@ -7,4 +7,4 @@ item	none	28	work/qa/marker/item/item.png	x48 y202, last ink x241 before the rig
 card	none	26	work/qa/marker/save/card.png	x52 y200 slot/data prompts. Other starts x52/61/62/66/72, obey the individual byte caps as well.
 overwrite	none	30	work/qa/marker/save/overwrite.png	x40 y208. Yes at column 18 and No in columns 24-29 (zero-based).
 progress	px	126	work/qa/marker/save/progress.png	18 letters centred in 130px at y59. Index zero has a further 8px shift.
-chapter	px	126	work/qa/marker/chapter/chapter.png	Same 33-byte stride and save-list test, index 35 forced for measurement. Native use unknown.
+chapter	px	140	work/qa/marker/chapter/chapter.png	20 letters from x75 (english.asm clamps the centring). Same 33-byte stride and save-list test, index 35 forced for measurement. Native use unknown.

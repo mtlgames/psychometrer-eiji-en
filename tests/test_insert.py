@@ -1,10 +1,13 @@
 """Marker encoding, event aliases, changed choice sizes and capacity checks."""
+import json
 import struct
 import unittest
 
 from tests.test_extract import scenario, strings
 import insert
+import layout
 import letters
+from disc import ROOT, read_file
 
 
 class Insertion(unittest.TestCase):
@@ -20,6 +23,19 @@ class Insertion(unittest.TestCase):
         for bad in ["\0", "\t", "あ", "\x7f"]:
             with self.assertRaises(ValueError):
                 insert.pairs(bad)
+
+    def test_spans_sharing_a_screen(self):
+        # 0E message, a span, a pause (1E), a second span: no page wait between them.
+        rows = json.loads((ROOT / "script/s06.json").read_text(encoding="utf8"))
+        buf = strings.script(read_file("DATA.DAT"), read_file("SLPS_018.69"), 6)
+        text = insert.screen(rows, buf)
+        self.assertIn(["s06_1076", "s06_10B0"], insert.chains(rows, buf))
+        self.assertTrue(text["s06_1076"].endswith("\f"))  # three lines: the next span needs a new page
+        self.assertTrue(text["s06_10D4"].endswith("\n"))  # two lines: the next span starts on the third
+        for chain in insert.chains(rows, buf):
+            self.assertEqual(layout.overflows("".join(text[i] for i in chain)), [])
+        self.assertTrue(layout.overflows("one\ntwo\nthree" + "four"  * 7))
+        self.assertTrue(layout.overflows("one\ntwo\nthree\nfour"))
 
     def test_command_padding_and_page_breaks(self):
         self.assertEqual(insert.encode("A{color:02}xy{speed:0A}\nZ"),

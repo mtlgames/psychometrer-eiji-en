@@ -10,3 +10,5 @@ One line each: the reference file it belongs in, then the fact.
 - emulator-qa.md §Visual QA: emu.py leaves named Lua PNGs in an existing output directory. Clear old proof shots in dedicated job folders before each run.
 - platform-ps1.md: on SLPS-01869 the choice box appears before its text. At 30 frames it was empty, at 120 frames all five options were visible.
 - emulator-qa.md §Hooks: PCSX-Redux Lua io.open is relative to the run's out folder; pass absolute paths. warp.lua mashing is emu.py's --mash, not --var MASH.
+- pipeline.md §Leftover Japanese: two-ASCII-letters-per-code encodings share Shift-JIS kanji lead bytes, so jp_left.py reads the English as kanji. Scan for kana only (leads 82/83) and compare text by readback.
+- pipeline.md §Marker: the marker disc showed every box fine, but messages split by a pause or portrait command share one screen: lay out and check such spans together, not one string at a time.

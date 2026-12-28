@@ -48,7 +48,9 @@ def patch_english(folder):
     dummy = '<dummy sectors="150" type="0"/>'
     if xml.count(dummy) != 1:
         raise SystemExit("unexpected layout.xml: no single end dummy")
-    layout.write_text(xml.replace(dummy, '<file name="SCRIPT.DAT" type="data"/>\n            ' + dummy),
+    # A fixed date, or each build stamps its own time into the directory sector.
+    entry = '<file name="SCRIPT.DAT" type="data" date="19981214000000"/>'
+    layout.write_text(xml.replace(dummy, entry + '\n            ' + dummy),
                       encoding="utf-8")
     return lba
 

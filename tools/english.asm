@@ -246,6 +246,10 @@ drawDone:
 .org 0x800480C4
     sb v0, -0x87B(at)
 
+; Save list title: centred in 130 px from x 75. A wider one (20 letters) starts at 75, not under the portrait.
+.org 0x800464FC
+    nop
+    move t9, zero
 .org 0x8003B1E8
     jal movieLoad
 .org 0x8003B6D0

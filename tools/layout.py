@@ -95,9 +95,38 @@ def even(line):
     return "".join(runs)
 
 
+def compose(texts):
+    """Lay out texts the game draws one after another without clearing the box. Pages are joined by form feeds,
+    lines by newlines; each text but the last ends where the next starts: a new line, or a new page if it won't fit."""
+    laid = [[[even(line) for line in page] for page in pages(t)] for t in texts]
+    out, row = [], 0
+    for i, span in enumerate(laid):
+        row = (row if len(span) == 1 else 0) + len(span[-1])
+        text = "\f".join("\n".join(page) for page in span)
+        if i + 1 < len(laid):
+            if row + len(laid[i + 1][0]) > LINES:
+                text, row = text + "\f", 0
+            else:
+                text += "\n"
+        out.append(text)
+    return out
+
+
 def lay_out(text):
-    """Pages joined by form feeds, lines by newlines, ready for insert.encode."""
-    return "\f".join("\n".join(even(line) for line in page) for page in pages(text))
+    """One text on its own, ready for insert.encode."""
+    return compose([text])[0]
+
+
+def overflows(drawn):
+    """What leaves the box when `drawn` (composed texts, concatenated) is printed from the top left."""
+    out = []
+    for page in drawn.split("\f"):
+        lines = [visible(line) for line in page.split("\n")]
+        if lines and not lines[-1]:
+            lines.pop()
+        if len(lines) > LINES or any(len(line) > COLUMNS for line in lines):
+            out.append(f"page over {COLUMNS}x{LINES}: {lines}")
+    return out
 
 
 def problems(text):

@@ -10,6 +10,7 @@ STEPS = (  # independent of each other: they run at the same time
     *(["-m", "unittest", f"tests.{p.stem}"] for p in sorted((ROOT / "tests").glob("test_*.py"))),
     ["tools/batches.py", "lint"],
     ["tools/verify.py"],
+    ["tools/check_build.py", "--disc"],  # rebuilds build/
 )
 
 

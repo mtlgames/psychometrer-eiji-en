@@ -25,7 +25,7 @@ def tour(view):
     targets = ",".join(str(view[k][0]) for k in VIEW)
     stops = ",".join(str(view[k][2]) for k in ("s10_272A", "s10_0FCF", "s10_3213", "s10_5413"))
     jobs = {
-        "save": ["--frames", "7000", "--var", "SCENE='s01'", "--var", "SAVE=1"],
+        "save": ["--frames", "7000", "--var", "SCENE='s01'", "--var", "SAVE=1", "--var", "TITLE=1"],
         "chapter": ["--frames", "7000", "--var", "SCENE='s01'", "--var", "SAVE=1", "--var", "CHAPTER=1"],
         "viewer": ["--frames", "3500", "--var", "SCENE='s10'", "--var", f"VIEW='{targets}'",
                    "--var", f"STOPS='{stops}'", "--var", f"FIRST_PAGE={view['s10_31CF'][2]}"],
@@ -112,13 +112,13 @@ def verify_shots(rows):
         ("save/prompt", "5E930", 108, 62), ("save/prompt", "5E938", 108, 78),
         ("save/confirm", "5E920", 108, 62), ("save/confirm", "5E928", 108, 78),
         ("save/overwrite", "5D8B0", 61, 193), ("save/overwrite", "5D8CC", 40, 208),
-        ("save/progress", "5DFD0", 85, 59), ("chapter/chapter", "5E453", 77, 59),
+        ("save/progress", "5DFD0", 85, 59), ("chapter/chapter", "5E453", 75, 59),
         ("item/item", "5DB83", 48, 202),
     ):
         check(shot, "system_" + key, x, y)
     card = (OUT / "save/memcard1.mcd").read_bytes()
     title = card[0x2004:0x2034].split(b"\0")[0].decode("cp932")
-    if title != "［Ｄ８０８］ＥＩＪＩ　（Ａ）　　０" or card[138:154] != b"BISLPS-01869EIJI":
+    if title != "［Ｄ８０８］ＥＩＪＩ　ＭＡＲＫＥＲ（Ｃ）　１２" or card[138:154] != b"BISLPS-01869EIJI":
         raise ValueError(f"wrong save header or title {title!r}")
     print("Marker pixels and memory card header OK")
 

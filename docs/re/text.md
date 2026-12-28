@@ -153,6 +153,11 @@ copy at 0x80022770 is 46,000 bytes. The current build also enforces each smaller
   table immediately follows with the same stride. A separate cold boot forces index 35 at 0x800464A0
   for a conservative fit test. Its normal use is still unknown. The invalid save label and two
   Japanese chapter labels exceed the conservative 18-letter limit at Japanese pitch.
+  The draw at 0x800464CC centres a title in 130 px from x75 (+8 for index 0). english.asm (0x800464FC) stops a
+  wider one going left of x75, so chapter titles take 20 letters (seen: record 34 in the save list).
+- Messages: rows with no page wait or new message between them share one screen (`strings.continued`, 18 pairs,
+  split by pause and portrait commands). `layout.compose` ends each with a new line, or a page wait if the next
+  won't fit.
 - The width gate compares selected live pixels against the font, including the entire printable ASCII
   range, a double space, an odd-length line, a colour change, two pages and a five-row choice.
   This samples each layout. It does not prove reachability or correct fit in every story context.
@@ -172,5 +177,4 @@ copy at 0x80022770 is 46,000 bytes. The current build also enforces each smaller
 XA.DAT (610 MB, XA/STR movies and voice): 22 real movies among 96 runs (`tools/xascan.py`,
 `tools/movies.py`; m21 is the opening). 320 x 176 at 15 fps, shown with black bars above and below. All speech is transcribed, timed
 and translated in `script/movies.tsv` (seconds from the movie's start; `?` in `sure` = the words were not certain by
-machine transcript). Not in the game yet. Idea, not tried: draw the lines in the lower black bar at run time, so no
-footage is re-encoded and the patch stays small.
+machine transcript). The runtime loader and drawing hook put them on screen (§Movies above).

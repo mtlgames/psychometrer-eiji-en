@@ -138,6 +138,37 @@ def spans(buf):
             yield Span(run, stop, "dialogue", label, message)
 
 
+def continued(buf, rows):
+    """{id: id} of dialogue rows drawn on the same screen: no page wait, new message or box end between them."""
+    labels = targets(buf)
+    code = {p: (end, op) for p, end, op, _ in instructions(buf, labels[0], len(buf), len(labels), last=True)}
+    by = {r["offset"]: r["id"] for r in rows if r["box"] == "dialogue"}
+    follows = {}
+    for row in rows:
+        if row["box"] != "dialogue":
+            continue
+        todo, seen = [row["offset"] + row["bytes"]], set()
+        while todo:
+            p = todo.pop()
+            if p in seen or p not in code:
+                continue
+            seen.add(p)
+            if p in by:
+                if follows.setdefault(row["id"], by[p]) != by[p]:
+                    raise ValueError(f'{row["id"]}: two continuations')
+                continue
+            end, op = code[p]
+            if op in (0x04, 0x0C, 0x0E, 0x2B, 0xFD, 0xFF):
+                continue
+            if op == 0x03:
+                todo.append(labels[int.from_bytes(buf[p + 1:end], "big")])
+                continue
+            if op == 0x15:
+                todo.append(end + 3)
+            todo.append(end)
+    return follows
+
+
 def japanese():
     return Table.load(ROOT / "tbl/jp.tbl")
 

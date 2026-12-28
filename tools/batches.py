@@ -34,6 +34,8 @@ from pathlib import Path
 
 import insert
 import layout
+from disc import read_file
+from strings import COUNT, script
 
 ROOT = Path(__file__).resolve().parents[1]
 TL = ROOT / "work/tl"
@@ -131,7 +133,7 @@ def entry_key(entry):
 
 
 # Letters per line, measured in game (docs/boxes.tsv). EXE slots also have a byte cap: two letters take two bytes.
-BOXES = {"choice": 32, "toggle": 6, "item": 28, "progress": 18, "chapter": 18, "card": 26, "prompt": 22,
+BOXES = {"choice": 32, "toggle": 6, "item": 28, "progress": 18, "chapter": 20,"card": 26, "prompt": 22,
          "overwrite": 30, "save_title": 23}
 
 
@@ -441,9 +443,22 @@ def check_all(entries, terms, strict):
         bad += [f"keep_jp.txt: {r[0]}: no reason" for r in rows if len(r) == 1 and not r[0].startswith("#")]
         bad += [f"{i}: no English (if meant, add `{i} <reason>` to script/keep_jp.txt)" for i, e in entries.items()
                 if needs_english(e) and i not in keep and e["id"] not in keep]
+        bad += shared_screens()
     print(f"{len(entries)} entries, {len(bad)} problems")
     print("\n".join(bad[:200]))
     return 1 if bad else 0
+
+
+def shared_screens():
+    """Entries drawn one after another on one screen, composed as the build does: no page may leave the box."""
+    data, exe, bad = read_file("DATA.DAT"), read_file("SLPS_018.69"), []
+    for n in range(COUNT):
+        rows = json.loads((SCRIPT / f"s{n:02}.json").read_text(encoding="utf-8"))
+        buf = script(data, exe, n)
+        text = insert.screen(rows, buf)
+        for chain in insert.chains(rows, buf):
+            bad += [f"{chain[0]}: {p}" for p in layout.overflows("".join(text[i] for i in chain))]
+    return bad
 
 
 def overflow(path, rows, entries):

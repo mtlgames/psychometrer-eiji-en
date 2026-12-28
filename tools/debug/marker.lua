@@ -6,7 +6,7 @@ local shots = {}
 local names = {
   [0x8004e314]="prompt", [0x8006d038]="confirm", [0x8006d078]="card",
   [0x8006d0cc]="overwrite", [0x8006d7d0]="progress", [0x8006dc53]="chapter",
-  [0x8006d383]="item"
+  [0x8006d383]="item", [0x8006e094]="chapter34"
 }
 L.on_exec(0x800116cc, function()
   local r = regs()
@@ -28,7 +28,7 @@ end)
 -- The next 34 records have the same stride. Prove their fit in the save list
 -- using the first chapter index on a separate run, without modifying card data.
 L.on_exec(0x800464a0, function()
-  if CHAPTER then regs().s1 = 35 end
+  if CHAPTER then regs().s1 = CHAPTER == 1 and 35 or CHAPTER end  -- CHAPTER=68: record 34
 end)
 -- Allow a two-page message to advance naturally while warp.lua waits for its last page.
 local nextpage
@@ -42,6 +42,13 @@ if FIRST_PAGE then
       L.press("circle", 6)
     end
   end)
+end
+-- TITLE: save as slot C, episode 12, to prove where the card title's slot letter and both digits land.
+if TITLE then
+  -- second byte of full-width C, on whichever of the two slot branches runs
+  L.on_exec(0x80048020, function() regs().v0 = 0x62 end)
+  L.on_exec(0x8004802c, function() regs().v0 = 0x62 end)
+  L.on_exec(0x80048050, function() regs().v1 = 12 end)    -- the episode, just loaded
 end
 local started
 L.on_exec(0x80017654, function()

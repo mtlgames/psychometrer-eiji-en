@@ -10,7 +10,8 @@ import layout
 import moviesub
 from disc import ROOT
 from letters import font
-from strings import COUNT, GROUP4_LBA, GROUP4_TABLE, SCRIPT, SCRIPT_SIZE, instructions, script, script_offset, targets
+from strings import (COUNT, GROUP4_LBA, GROUP4_TABLE, SCRIPT, SCRIPT_SIZE, continued, instructions, script,
+                     script_offset, targets)
 
 MARKERS = ROOT / "work/marker"
 FULL_WIDTH = {n: n + 0xFEE0 for n in range(33, 127)} | {32: 0x3000}
@@ -68,12 +69,12 @@ def marker(row, full=False):
     tag = "[" + row["id"][-4:] + "]"
     box = group(row)
     if box == "save_title":
-        # System metadata, parsed by BIOS. Slot at 12, episode at 15:17.
-        return "［Ｄ８０８］ＥＩＪＩ　（Ａ）　　０"
+        # System metadata, parsed by BIOS. english.asm writes the English positions: slot at 18, episode at 21:23.
+        return "［Ｄ８０８］ＥＩＪＩ　ＭＡＲＫＥＲ（Ａ）　　０"
     if box == "overwrite":
         return tag + " Overwrite? " + "Yes /  No   "
     if box not in ("choice", "dialogue"):
-        limit = dict(toggle=6, item=28, progress=18, chapter=18, card=26, prompt=22)[box]
+        limit = dict(toggle=6, item=28, progress=18, chapter=20,card=26, prompt=22)[box]
         return fill(tag, min(limit, row["max"] & ~1))
     if box == "choice":
         return fill(tag, 32 if row["id"].startswith("s10") and row["choice"] == 0x542a else
@@ -166,6 +167,32 @@ def english(row):
     return layout.lay_out(row["en"]) if row["box"] == "dialogue" else row["en"]
 
 
+def chains(rows, buf):
+    """Lists of row ids that share one screen (strings.continued)."""
+    follows = continued(buf, rows)
+    jp = {r["id"]: r["jp"] for r in rows}
+    out = []
+    for head in sorted(follows.keys() - set(follows.values())):
+        chain = [head]
+        while chain[-1] in follows:
+            if not jp[chain[-1]].endswith("{br}"):  # a mid-line join would need the column carried too
+                raise ValueError(f"{chain[-1]}: continued in the middle of a line")
+            chain.append(follows[chain[-1]])
+        out.append(chain)
+    if sum(len(c) - 1 for c in out) != len(follows):
+        raise ValueError("branching continuation")
+    return out
+
+
+def screen(rows, buf):
+    """{id: shipped text} for one scenario, rows that share a screen laid out together."""
+    by = {r["id"]: r for r in rows}
+    out = {i: english(r) for i, r in by.items()}
+    for chain in chains(rows, buf):
+        out.update(zip(chain, layout.compose([by[i]["en"] or english(by[i]) for i in chain])))
+    return out
+
+
 def patch_english(tree, lba):
     """Write `en` into the tree. Group 4 no longer fits its sectors, so it moves to SCRIPT.DAT at `lba`: the EXE
     holds one sector table per group (relative to a constant), so new table values are the whole change."""
@@ -192,7 +219,9 @@ def patch_english(tree, lba):
     for n in range(COUNT):
         rows = json.loads((ROOT / f"script/s{n:02}.json").read_text(encoding="utf8"))
         start = script_offset(exe, n)
-        tail, mapping = relocate(script(data, exe, n), [(r, encode(english(r))) for r in rows], grow=True)
+        buf = script(data, exe, n)
+        text = screen(rows, buf)
+        tail, mapping = relocate(buf, [(r, encode(text[r["id"]])) for r in rows], grow=True)
         sectors.append(len(moved) // 2048)
         moved += data[start:start+SCRIPT] + tail
         moved += bytes(-len(moved) % 2048)
