@@ -302,9 +302,14 @@ def redraw(data, offset, draw):
     return before, Image.fromarray(palette[new])
 
 
-def patch(data):
+def patch(data, log=None):
     for offset, draw in IMAGES.items():
+        width, height = struct.unpack_from("<HH", data, offset + 0x21C)
+        a, b = offset + 0x220, offset + 0x220 + width * 2 * height
+        old = bytes(data[a:b])
         redraw(data, offset, draw)
+        if log is not None:
+            log.append((a, old, bytes(data[a:b]), f"picture {offset:#x}"))
 
 
 def main():

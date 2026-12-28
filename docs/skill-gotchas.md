@@ -12,3 +12,4 @@ One line each: the reference file it belongs in, then the fact.
 - emulator-qa.md §Hooks: PCSX-Redux Lua io.open is relative to the run's out folder; pass absolute paths. warp.lua mashing is emu.py's --mash, not --var MASH.
 - pipeline.md §Leftover Japanese: two-ASCII-letters-per-code encodings share Shift-JIS kanji lead bytes, so jp_left.py reads the English as kanji. Scan for kana only (leads 82/83) and compare text by readback.
 - pipeline.md §Marker: the marker disc showed every box fine, but messages split by a pause or portrait command share one screen: lay out and check such spans together, not one string at a time.
+- pipeline.md §Checks: armips `-temp list.txt` lists every address it writes (twice if written twice), which gives romdiff --writes the asm side; a `.fill` over space Python writes later shows as an overlap.

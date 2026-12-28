@@ -29,7 +29,7 @@ def rows():
         return [r["en"] for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)]
 
 
-def patch(data):
+def patch(data, log=None):
     """Draw the English roll into data (a bytearray of DATA.DAT); returns (original, English) arrays."""
     raw = np.frombuffer(bytes(data[OFFSET:OFFSET + SIZE]), np.uint8)
     before = np.unpackbits(raw, bitorder="little").reshape(-1, WIDTH)
@@ -57,6 +57,8 @@ def patch(data):
             pen.text((x, middle), part, 255, font, anchor)
     after = (np.asarray(image) > 0).astype(np.uint8)
     data[OFFSET:OFFSET + SIZE] = np.packbits(after, axis=1, bitorder="little").tobytes()
+    if log is not None:
+        log.append((OFFSET, raw.tobytes(), bytes(data[OFFSET:OFFSET + SIZE]), "staff roll"))
     return before, after
 
 

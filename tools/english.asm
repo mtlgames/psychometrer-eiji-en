@@ -75,11 +75,10 @@ pairRow:
 .definelabel movieStage, 0x8005F000
 
 ; Filled by tools/insert.py: sector and sector count of each movie's block, by movie number.
-.org 0x8005A000
-movieTable:
-    .fill 22 * 8, 0
+.definelabel movieTable, 0x8005A000 ; 22 * 8 bytes, Python's to write
 
 ; In place of the call that turns the movie's sector into a CD position: load the block first.
+.org 0x8005A0B0
 movieLoad:
     addiu sp, sp, -0x30
     sw ra, 0x2c(sp)

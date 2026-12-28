@@ -4,6 +4,10 @@ Updated at the end of every session. Keep it to what the next session needs; his
 
 - **Phase:** 8. QA in the emulator (not started). Phase 7 done 2026-12-29: `python -X utf8 tools/check_build.py` exit 0,
   smoke 0, Track 1 SHA-1 `35506cbfbbe8f439a4b432605de6415debdf39f8` (builds are now repeatable).
+- **Phase 7 second review fixes (2026-12-29):** both Important findings of r2 fixed. `check_build.py` checks the
+  build's write log with the skill's `romdiff.py` (asm writes from armips' `-temp` listing, so doubled writes show),
+  checks the four hook jumps reach their routines, and renders required pictures from the survey in
+  `docs/re/graphics.md`. Both mutations are tests. Disc unchanged (sha1 35506cbf). r2's three Minors are open.
 - **Phase 7 review fixes (2026-12-29):** 18 messages that share a screen are composed together (`layout.compose`;
   the three s06 pairs seen on a cold boot, the other 15 checked by the layout rule only). `tools/check.py` (pre-commit)
   now builds and checks the disc: files equal a fresh remake from the original, readback through the EXE tables, box

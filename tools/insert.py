@@ -14,6 +14,7 @@ from strings import (COUNT, GROUP4_LBA, GROUP4_TABLE, SCRIPT, SCRIPT_SIZE, conti
                      script_offset, targets)
 
 MARKERS = ROOT / "work/marker"
+ASM = ROOT / "tools/english.asm"
 FULL_WIDTH = {n: n + 0xFEE0 for n in range(33, 127)} | {32: 0x3000}
 MOVIE_TABLE = 0x8005A000 - 0x8000F800  # movieTable in english.asm, as a file offset
 COMMAND = re.compile(r"\{(color|speed):([0-9A-F]{2})\}")
@@ -193,16 +194,51 @@ def screen(rows, buf):
     return out
 
 
+def assemble(tree):
+    """Run english.asm in the tree. Returns ([write record], {label: address}), both read from armips' listing: an
+    address assembled twice is listed, and so recorded, twice."""
+    exe_path = tree / "SLPS_018.69"
+    original = exe_path.read_bytes()
+    subprocess.run([ROOT / "tools/armips/armips.exe", ASM, "-erroronwarning", "-temp", "armips.txt"],
+                   cwd=tree, check=True)
+    exe, writes, labels = exe_path.read_bytes(), [], {}
+    for line in (tree / "armips.txt").read_text(encoding="utf-8-sig", errors="replace").splitlines():
+        found = re.match(r"([0-9A-F]{8}) +(.+?) +;", line)
+        if not found or found[1] == "FFFFFFFF":
+            continue
+        address, what = int(found[1], 16), found[2]
+        if what.endswith(":"):
+            labels[what[:-1]] = address
+            continue
+        if what.startswith(".incbin"):
+            size = (tree / what.split('"')[1]).stat().st_size
+        elif what.split()[0] in (".org", ".close"):  # .psx and .open are at FFFFFFFF
+            continue
+        elif what.startswith("."):
+            raise ValueError(f"unknown directive in the armips listing: {what}")
+        else:
+            size = 4
+        a = address - 0x8000F800
+        writes.append((a, original[a:a+size], exe[a:a+size], f"asm {address:#x} {what}"))
+    return writes, labels
+
+
+def put(log, buf, offset, payload, by):
+    log.append((offset, bytes(buf[offset:offset+len(payload)]), bytes(payload), by))
+    buf[offset:offset+len(payload)] = payload
+
+
 def patch_english(tree, lba):
     """Write `en` into the tree. Group 4 no longer fits its sectors, so it moves to SCRIPT.DAT at `lba`: the EXE
-    holds one sector table per group (relative to a constant), so new table values are the whole change."""
+    holds one sector table per group (relative to a constant), so new table values are the whole change.
+    Returns ({file: [(offset, original, written, writer)]} for romdiff.check, the asm's {label: address})."""
     exe_path, dat_path = tree / "SLPS_018.69", tree / "DATA.DAT"
     data = bytearray(dat_path.read_bytes())
-    gfx.patch(data)  # before the script chunks are copied: some hold pictures
-    credits.patch(data)
+    data_log = []
+    gfx.patch(data, data_log)  # before the script chunks are copied: some hold pictures
+    credits.patch(data, data_log)
     (tree / "letters.bin").write_bytes(font())
-    subprocess.run([ROOT / "tools/armips/armips.exe", ROOT / "tools/english.asm", "-erroronwarning"],
-                   cwd=tree, check=True)
+    exe_log, labels = assemble(tree)
     exe = bytearray(exe_path.read_bytes())
     for row in json.loads((ROOT / "script/system.json").read_text(encoding="utf8")):
         a, length = row["offset"], row["max"] + 1
@@ -214,7 +250,7 @@ def patch_english(tree, lba):
             payload = encode(english(row))
         if len(payload) >= length:
             raise ValueError(f'{row["id"]}: slot exceeded')
-        exe[a:a+length] = payload.ljust(length, b"\0")
+        put(exe_log, exe, a, payload.ljust(length, b"\0"), row["id"])
     moved, view, sectors = bytearray(), {}, []
     for n in range(COUNT):
         rows = json.loads((ROOT / f"script/s{n:02}.json").read_text(encoding="utf8"))
@@ -230,15 +266,19 @@ def patch_english(tree, lba):
     sectors.append(len(moved) // 2048)
     first, last = script_offset(exe, 0), script_offset(exe, COUNT - 1)
     last += SCRIPT + len(script(data, exe, COUNT - 1))
-    data[first:last] = bytes(last - first)  # nothing may still read the old copy
-    struct.pack_into(f"<{COUNT+1}I", exe, GROUP4_TABLE, *(lba - GROUP4_LBA + s for s in sectors))
+    put(data_log, data, first, bytes(last - first), "old scripts")  # nothing may still read the old copy
+    put(exe_log, exe, GROUP4_TABLE, struct.pack(f"<{COUNT+1}I", *(lba - GROUP4_LBA + s for s in sectors)),
+        "script sector table")
+    movies = bytearray(22 * 8)
     for n, block in moviesub.build().items():  # movie text follows the script
-        struct.pack_into("<2I", exe, MOVIE_TABLE + 8 * n, lba + len(moved) // 2048, len(block) // 2048)
+        struct.pack_into("<2I", movies, 8 * n, lba + len(moved) // 2048, len(block) // 2048)
         moved += block
+    put(exe_log, exe, MOVIE_TABLE, movies, "movie table")
     (tree / "SCRIPT.DAT").write_bytes(moved)
     (ROOT / "work/view_en.json").write_text(json.dumps(view), encoding="utf8")
     exe_path.write_bytes(exe)
     dat_path.write_bytes(data)
+    return {"SLPS_018.69": exe_log, "DATA.DAT": data_log}, labels
 
 
 def patch(tree):
@@ -246,9 +286,9 @@ def patch(tree):
     exe_path, dat_path = tree / "SLPS_018.69", tree / "DATA.DAT"
     data = bytearray(dat_path.read_bytes())
     (tree / "letters.bin").write_bytes(font())
-    subprocess.run([ROOT / "tools/armips/armips.exe", ROOT / "tools/english.asm", "-erroronwarning"],
-                   cwd=tree, check=True)
+    assemble(tree)
     exe = bytearray(exe_path.read_bytes())
+    exe[MOVIE_TABLE:MOVIE_TABLE + 22 * 8] = bytes(22 * 8)  # no movie text on the marker disc
     MARKERS.mkdir(exist_ok=True)
     text, view = [], {}
     for n in range(-1, COUNT):

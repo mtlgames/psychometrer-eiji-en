@@ -3,10 +3,12 @@
     python -X utf8 tools/check_build.py          the gate
     python -X utf8 tools/check_build.py --disc   fresh build, written files, box and Japanese scans
 
-The disc is checked three ways: no write outside the declared ranges, every written file equal to one made again from
-the original disc, and a readback that follows the built EXE tables to the text, movie blocks and pictures.
+The disc is checked four ways: no write outside the declared ranges, every written file equal to one made again from
+the original disc, the build's write log against both (romdiff: overwritten, doubled or unlogged writes), and a
+readback that follows the built EXE tables to the hooks, text, movie blocks and pictures.
 """
 import json
+import re
 import struct
 import subprocess
 import sys
@@ -34,7 +36,8 @@ HOOKS = {0x800464FC: "0100422443c80200", 0x80011748: "2a081302eeff2014",0x80039E
          0x8003B6D0: "1d97000c", 0x80048024: "71f722a0", 0x80048030: "71f722a0", 0x8004807C: "76f722a0",
          0x80048084: "74f722a0", 0x80048090: "77f722a0", 0x800480A0: "75f722a0", 0x800480AC: "76f722a0",
          0x800480B8: "77f722a0", 0x800480C4: "79f722a0"}
-KANJI, KANJI_END = 0x800584F8, 0x80064000  # dead kanji bitmaps: glyphs, movie code and buffers
+CALLS = {0x80011748: "menunext", 0x80039E5C: "selectpair", 0x8003B1E8: "movieload", 0x8003B6D0: "moviedraw"}
+KANJI, KANJI_END =0x800584F8, 0x80064000  # dead kanji bitmaps: glyphs, movie code and buffers
 
 
 def exe_offset(address):
@@ -108,13 +111,46 @@ def script_lba():
 
 @cache
 def expected():
-    """The written files, made again from the original disc: the record the built disc must match."""
+    """(written files, write log, asm labels), made again from the original disc: what the built disc must match."""
     with tempfile.TemporaryDirectory(dir=ROOT / "work") as tmp:
         tree = Path(tmp)
         for name in ("SLPS_018.69", "DATA.DAT"):
             (tree / name).write_bytes(read_file(name))
-        insert.patch_english(tree, script_lba())
-        return {name: (tree / name).read_bytes() for name in ("SLPS_018.69", "DATA.DAT", "SCRIPT.DAT")}
+        writes, labels = insert.patch_english(tree, script_lba())
+        return {name: (tree / name).read_bytes() for name in ("SLPS_018.69", "DATA.DAT", "SCRIPT.DAT")}, writes, labels
+
+
+def required_pictures(original):
+    """(DATA.DAT redrawn one picture at a time, {name: (start, end)}), the list taken from the survey and the staff
+    roll, not from what gfx.patch loops over."""
+    survey = (ROOT / "docs/re/graphics.md").read_text(encoding="utf8")
+    reference, ranges = bytearray(original), {}
+    for found in re.findall(r"^\| G\d\d \| (0x[0-9A-F]+) \|.*\| redrawn \|", survey, re.M):
+        offset = int(found, 16)
+        gfx.redraw(reference, offset, gfx.IMAGES[offset])
+        width, height = struct.unpack_from("<HH", original, offset + 0x21C)
+        ranges[f"picture {offset:#x}"] = (offset + 0x220, offset + 0x220 + width * 2 * height)
+    credits.patch(reference)
+    ranges["staff roll"] = (credits.OFFSET, credits.OFFSET + credits.SIZE)
+    return reference, ranges
+
+
+def written(built, writes, labels):
+    """Problems between the write log and the files: a write overwritten, doubled or unlogged, a required picture
+    nobody wrote, and a hook that doesn't jump to its assembled routine."""
+    sys.path.append(SCRIPTS)
+    import romdiff
+
+    bad = [f"{name}: {error}" for name, log in writes.items()
+           for error in romdiff.check(read_file(name), built[name], [], log)[0]]
+    _, ranges = required_pictures(read_file("DATA.DAT"))
+    drawn = {by for *_, by in writes["DATA.DAT"]} - {"old scripts"}
+    bad += [f"{name}: in only one of the survey and the write log" for name in sorted(drawn ^ set(ranges))]
+    for address, label in CALLS.items():
+        word, = struct.unpack_from("<I", built["SLPS_018.69"], exe_offset(address))
+        if word >> 26 not in (2, 3) or 0x80000000 | (word & 0x3FFFFFF) << 2 != labels.get(label):
+            bad.append(f"EXE {address:#x}: does not jump to {label}")
+    return bad
 
 
 def decode(payload):
@@ -194,12 +230,9 @@ def readback(exe, data, script_dat):
         if not same:
             bad.append(f"{r['id']}: EXE string differs")
 
-    pictures = bytearray(old_data)
-    gfx.patch(pictures)
-    credits.patch(pictures)
-    names = ["staff roll"] + [f"picture {o:#x}" for o in gfx.IMAGES]
-    bad += [f"{name}: not the redraw" for name, (a, b) in zip(names, picture_ranges(old_data))
-            if data[a:b] != pictures[a:b]]
+    pictures, ranges = required_pictures(old_data)
+    bad += [f"{name}: not the redraw" for name, (a, b) in ranges.items()
+            if pictures[a:b] == old_data[a:b] or data[a:b] != pictures[a:b]]
 
     lba = script_lba()
     table = [GROUP4_LBA + s - lba for s in struct.unpack_from(f"<{COUNT + 1}I", exe, GROUP4_TABLE)]
@@ -243,14 +276,16 @@ def check_disc():
     if lba != script_lba():
         bad.append(f"SCRIPT.DAT at sector {lba}, not {script_lba()}")
     exe, data = read_file("SLPS_018.69"), read_file("DATA.DAT")
-    built = {name: read_file(name, BUILT) for name in expected()}
+    files_made, writes, labels = expected()
+    built = {name: read_file(name, BUILT) for name in files_made}
     bad += overlaps(exe_ranges()) + overlaps(picture_ranges(data))
     allowed = {"SLPS_018.69": exe_ranges(), "DATA.DAT": [old_scripts(exe, data), *picture_ranges(data)]}
     for name, ranges in allowed.items():
         stray = outside(read_file(name), built[name], ranges)
         if stray:
             bad.append(f"{name}: {len(stray)} bytes written outside the ranges, first at {stray[0]:#x}")
-    bad += [f"{name}: not the bytes the build writes" for name, want in expected().items() if built[name] != want]
+    bad += [f"{name}: not the bytes the build writes" for name, want in files_made.items() if built[name] != want]
+    bad += written(built, writes, labels)
     bad += readback(built["SLPS_018.69"], built["DATA.DAT"], built["SCRIPT.DAT"])
     with TRACK1.open("rb") as old, BUILT.open("rb") as new:
         for name, (lba, size) in before.items():
