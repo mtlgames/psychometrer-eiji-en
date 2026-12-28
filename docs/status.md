@@ -2,14 +2,17 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 3. Identity build (not started). Last build: none.
+- **Phase:** 4. Extract (not started). Last build: Japanese identity, 2026-12-29 02:51 AEDT.
 - **Done:** phase 0 and phase 1 recon (2026-12-29): `docs/re/text.md`, `docs/re/graphics.md`, `tools/disc.py`,
   `tools/timdump.py`. Phase 2 debug tool (2026-12-29): `tools/debug/warp.lua` (scenarios s01-s35, item menu, string
   viewer `VIEW=`), `tools/debug/scenes.tsv`, `tools/strings.py`, `tools/asm.py`; `python -X utf8 tools/check_debug.py`
   regenerates the 36 states (about 5 min).
-- **Next:** phase 3, identity build with mkpsxiso (`tools/mkpsxiso/mkpsxiso-2.30-win64/`, `dumpsxiso` layout then
-  rebuild, both tracks, byte-identical to the originals as a test). `tools/build.py` comes with it and must call
-  `tools/check_rom.py` first. A first `dumpsxiso` layout may be in `work/recon/layout.xml`.
+  Phase 3 (2026-12-29): `python -X utf8 tools/build.py --identity` passed. Both tracks match byte for byte
+  after a fresh dumpsxiso/mkpsxiso round trip. The test leaves build/ alone. The normal build produced
+  `build/psychometrer_en.cue`, Track 1 `psychometrer_en.bin` and the unchanged Track 2. PCSX-Redux smoke
+  passed at frame 2600 (intro visible in `work/qa/smoke/final.png`).
+- **Next:** phase 4, extract the Japanese text into script/, prove byte-exact decode/encode and full range
+  coverage. Start from `docs/re/text.md`, `tools/disc.py` and `tools/strings.py`.
 - **Open questions (phase 4-5):** opcode operand formats (a real opcode walk must replace `strings.py`'s pattern;
   choice lists are not listed yet); group 3 chunk 28 (~1.9k chars) unidentified; English script must fit 46000 B per
   chunk or the copy size at 0x80022770 must grow; movie (XA.DAT) burnt-in text and voice subtitles.

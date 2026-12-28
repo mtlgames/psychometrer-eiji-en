@@ -5,7 +5,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 ## Commands (run from repo root)
 - Hooks:    `git config core.hooksPath tools/hooks` (once per clone)
 - Setup:    `python -X utf8 tools/check_setup.py` (doctor + smoke on the original disc)
-- Build:    `python -X utf8 tools/build.py` -> build/psychometrer_en.bin + .cue (written in phase 3; must call `tools/check_rom.py` first)
+- Build:    `python -X utf8 tools/build.py` -> build/psychometrer_en.bin + .cue + Track 2. Checks rom.sha1 first. Add `--identity` to compare both tracks without touching build/.
 - Check:    `python -X utf8 tools/check.py` (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 tools/skill.py emu.py build/psychometrer_en.cue --out work/qa/smoke --frames 2600 --smoke` (until a build exists, use the original: `"rom/Psychometrer Eiji (Japan).cue"`)
 - Warp:     `tools/debug/warp.lua` (needs `emu.py --debugger --var "SCENE='s10'"`; `VIEW='0x2726'` = string viewer, ids from `tools/strings.py`) + `scenes.tsv`; `python -X utf8 tools/check_debug.py` regenerates all states (never ask the user to play to a scene)

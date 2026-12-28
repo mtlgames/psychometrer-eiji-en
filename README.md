@@ -37,7 +37,8 @@ Known issues: <none known / see [Issues](../../issues)>.
 
 ## Build your own patched ROM
 
-Needs Python 3.12+ and your own dump of the Japanese game.
+Needs Python 3.12+, the Windows x64 mkpsxiso 2.30 tools and your own dump of the Japanese game.
+The current build reproduces the Japanese disc. English insertion comes later.
 
 ```sh
 git clone https://github.com/mtlgames/psychometrer-eiji-en
@@ -45,7 +46,9 @@ cd psychometrer-eiji-en
 # copy your dump (SLPS-01869, .cue + two tracks) to rom/; the build refuses any other dump, see rom.sha1:
 #   Psychometrer Eiji (Japan) (Track 1).bin  654514560 bytes, SHA-1 3d11b023145b3402d24966603fa8ffc7bde53deb
 #   Psychometrer Eiji (Japan) (Track 2).bin  37996560 bytes, SHA-1 7ada919dd1de479890245e6a001062f9d37e0686
-python -X utf8 tools/build.py                          # -> build/psychometrer_en.bin + .cue
+# Put dumpsxiso.exe and mkpsxiso.exe in tools/mkpsxiso/mkpsxiso-2.30-win64/
+python -X utf8 tools/build.py --identity               # compare both rebuilt tracks with the dump
+python -X utf8 tools/build.py                          # -> build/psychometrer_en.bin + .cue + Track 2
 python -X utf8 tools/check.py                          # tests + text lint
 ```
 
