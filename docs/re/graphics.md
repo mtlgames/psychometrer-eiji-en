@@ -34,6 +34,11 @@ Kept, zoomed to 5-7x and unreadable in the original (brush strokes, characters 4
 0x1A5A000; whiteboards 0x822A34, 0x832604; box label 0x1A38800; notices on the shop stand 0x35A934, 0x369CEC.
 Kept, already Latin letters: shopfront 0x1968800.
 
+## Staff roll (not a TIM, missed by the first survey)
+DATA.DAT 0x2000800, 0x60000 bytes (group 6 chunk 5): one picture 256 x 12288, 1 bit per pixel, low bit first, no
+header. 272 printed lines, one every 54 rows or closer. `tools/credits.py` draws `script/credits.tsv` over it
+(`patch(data)`; sheets `work/gfx/en/credits_N.png`). Readings of staff names without a published romanization are guesses.
+
 ## Movies (XA.DAT)
 Japanese inside the pictures, all scenery: door name plates (m16), "no entry" sign (m11), police HQ floor list (m20),
 the title logo (m21, kept per D5). Speech is subtitled: `script/movies.tsv`.

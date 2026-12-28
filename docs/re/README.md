@@ -13,4 +13,4 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 | File | Covers | State |
 |---|---|---|
 | [text.md](text.md) | Encoding, DATA.DAT groups, script blocks, interpreter, fonts, EXE strings, free space | verified, open points marked |
-| [graphics.md](graphics.md) | Every TIM with Japanese text | verified by eye; movies not surveyed |
+| [graphics.md](graphics.md) | Every TIM with Japanese text, the staff roll, text inside movies | verified by eye |

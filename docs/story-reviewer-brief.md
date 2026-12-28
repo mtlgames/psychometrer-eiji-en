@@ -25,7 +25,7 @@ Read-only: no edits, no git, no subagents. Return the report as your final messa
 ### Issues
 #### Critical (continuity break, reveal given away, wrong speaker)
 #### Important (voice drift or flattened, emotional beat lost, setup or callback dropped, joke dead)
-#### Minor (deferred to the polish pass)
+#### Minor (deferred to the polish pass; a choice between two sound wordings goes here, listed with its id)
 Each: `id - JP gist - problem - suggested EN`.
 ### Assessment
 `ok` (no Critical/Important) | `issue` - one sentence why.

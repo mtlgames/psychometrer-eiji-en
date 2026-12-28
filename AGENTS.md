@@ -10,6 +10,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Smoke:    `python -X utf8 tools/skill.py emu.py build/psychometrer_en.cue --out work/qa/smoke --frames 2600 --smoke` (until a build exists, use the original: `"rom/Psychometrer Eiji (Japan).cue"`)
 - Warp:     `tools/debug/warp.lua` (needs `emu.py --debugger --var "SCENE='s10'"`; `VIEW='0x2726'` = string viewer, ids from `tools/strings.py`) + `scenes.tsv`; `python -X utf8 tools/check_debug.py` regenerates all states (never ask the user to play to a scene)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (written in phase 9; xdelta vs the Track 1 .bin; never publish without the user)
+- Text:     `tools/batches.py` (check, fix, lint, chapters), `tools/dups.py`, `tools/review.py batch|story FILES` (codex, 4 at a time). Art: `tools/gfx.py` (signs), `tools/credits.py` (staff roll).
 - Clean:    `python -X utf8 tools/skill.py clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths

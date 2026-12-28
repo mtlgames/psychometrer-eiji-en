@@ -158,4 +158,8 @@ copy at 0x80022770 is 46,000 bytes. The current build also enforces each smaller
   This samples each layout. It does not prove reachability or correct fit in every story context.
 
 ## Disc
-XA.DAT (610 MB, XA/STR movies and voice): movies not surveyed for burnt-in text, voice not subtitled yet.
+XA.DAT (610 MB, XA/STR movies and voice): 22 real movies among 96 runs (`tools/xascan.py`,
+`tools/movies.py`; m21 is the opening). 320 x 176 at 15 fps, shown with black bars above and below. All speech is transcribed, timed
+and translated in `script/movies.tsv` (seconds from the movie's start; `?` in `sure` = the words were not certain by
+machine transcript). Not in the game yet. Idea, not tried: draw the lines in the lower black bar at run time, so no
+footage is re-encoded and the patch stays small.

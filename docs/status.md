@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 6. Translate (not started). Last build: ID markers, 2026-12-29 03:23 AEDT.
+- **Phase:** 7. Insert, fit, check (not started). Last build: English text only, 2026-12-29 04:25 AEDT.
 - **Done:** phase 0 and phase 1 recon (2026-12-29): `docs/re/text.md`, `docs/re/graphics.md`, `tools/disc.py`,
   `tools/timdump.py`. Phase 2 debug tool (2026-12-29): `tools/debug/warp.lua` (scenarios s01-s35, item menu, string
   viewer `VIEW=`), `tools/debug/scenes.tsv`, `tools/strings.py`, `tools/asm.py`; `python -X utf8 tools/check_debug.py`
@@ -17,14 +17,25 @@ Updated at the end of every session. Keep it to what the next session needs; his
   Phase 5 (2026-12-29): `python -X utf8 tools/check_marker.py` passed. Five cold boots including plain smoke
   at 2600 frames, 9 layouts, 3,693 marked fields and one BIOS save title, ASCII pixel checks, 0 box errors.
   Track 1 SHA-1 `d75816dca8cf4f2de5cbbd0d54757fd4e4fdd9a5`. Shots in `work/qa/marker/`.
-  All 12 tests passed. Normal build currently generates markers, ignoring en. Keep the marker build available
-  to check_marker.py when adding English output.
-- **Next:** phase 6. Wire batches and reviews, translate text and redraw graphics. Read the phase 5 section
-  of `docs/re/text.md`, `docs/boxes.tsv`, `docs/re/graphics.md` and `docs/decisions.md`. Reuse `tools/insert.py`
-  for pair encoding and relocation. Dialogue is 28 letters × 3 lines. Commands can cost an extra half cell.
-  Enforce per-scenario space on disc as well as 46,000 bytes in RAM. See `work/marker/view.json` for viewer offsets.
-- **Open questions:** XA.DAT burnt-in text and voice subtitles. Normal use of EXE chapter labels unknown
-  (measured by a forced save-list index). s19_21AB, s25_0616 and s31_0510 appear unreachable by control flow.
+  All 12 tests passed.
+  Phase 6 (2026-12-29): all 3,694 text entries in English (`batches.py lint`: 0 problems). Codex reviewed every batch and,
+  in up to four rounds, all 15 chapters: every one is `ok` (`work/qa/story/verdicts/`). Declined on purpose: suggestions
+  that made jokes about the teenagers' bodies more explicit (s15_0FBB, movies m16 and m17). 21 pictures (`tools/gfx.py`)
+  and the staff roll (`tools/credits.py`, `script/credits.tsv`) are drawn in English; pairs in `work/gfx/en/`. Movie
+  speech: `script/movies.tsv`. `tools/build.py` makes the English text build; `check_marker.py` builds its markers in
+  `build/marker/`. On screen only two s08 dialogue lines and the s04 field were looked at; s02 exits 0 but its last
+  frame is black (not looked into, may be a movie or fade).
+- **Next:** phase 7.
+  1. Call `gfx.patch(data)` and `credits.patch(data)` on DATA.DAT in `tools/build.py` `patch_english`: neither is in the
+     build yet. Then run `romdiff.py`.
+  2. Movie subtitles from `script/movies.tsv`: draw them at run time. The picture is 320 x 176, so the lower black bar
+     is free (idea, not tried). Re-encoding puts footage in the patch and would need the owner's ruling.
+  3. Tick `docs/polish.md` (small wording notes; also in chapter titles, 18 letters at most). A text edit re-opens that
+     chapter's story verdict: `batches.py chapters`, `qa_gate.py init`, `tools/review.py story`, `qa_gate.py verdict`.
+  4. Set the phase 7 `check` in status.json to one command.
+- **Open questions:** normal use of EXE chapter labels unknown (measured by a forced save-list index). s19_21AB, s25_0616
+  and s31_0510 appear unreachable by control flow. Movie lines marked `?` in `script/movies.tsv` need a listener.
+  Staff names without a published romanization are guesses.
 - **Not covered by the warp:** chunk 0 recaps, load route, BIOS browser and endings not verified among s01-s35.
   The marker tour reaches the title vibration prompt, native save/overwrite and item list. No save editor.
 - **Open bugs:** none.

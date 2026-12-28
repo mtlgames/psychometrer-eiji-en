@@ -3,10 +3,10 @@ m01	13.06	16.20	Eiji		チキショー！絶対捕まえてやる！	Dammit! I'm 
 m01	16.96	18.12	Yusuke		落ち着け、エイジ	Calm down, Eiji.
 m01	19.24	19.90	Eiji		見てやる	I'm gonna read it.
 m01	19.90	21.94	Yusuke		え？サイコメトリーか？	Huh? You mean psychometry?
-m01	23.12	25.10	Yusuke		でも、ここじゃ人通りが多いぞ	But there's too many people around here.
+m01	23.12	25.10	Yusuke		でも、ここじゃ人通りが多いぞ	But there are too many people around here.
 m01	25.88	28.58	Eiji		分かってる！裕介！ちょっと見張ってろ！	I know! Yusuke, keep a lookout for me!
 m01	28.58	29.28	Yusuke	?	ったく	Honestly...
-m01	54.02	56.46	Punk	?	ちゃんとバイクの名前を書いていったぜ	Heh. He even left his name on the bike.
+m01	54.02	56.46	Punk	?	ちゃんとバイクの名前を書いていったぜ	And he even wrote down the name of the bike.
 m02	3.64	10.96	Punk		で、王子様は１０秒で来るって？まあ、夢みたいなこと言っちゃってよ	So your prince'll be here in ten seconds, huh? Dream on, girlie.
 m02	12.56	14.32	Eiji		本当なんだな、それが	Funny thing is, it's true.
 m03	7.42	8.48	Eiji		１０秒だ	Ten seconds flat.
@@ -16,18 +16,18 @@ m04	2.32	4.08	Eiji		いててててて……	Ow, ow, ow, ow...
 m04	4.08	5.30	Ishiguro		俺の妹に何をする！	What are you doing to my sister!?
 m04	5.54	7.14	Eiji	?	誤解だよ！俺は！	You got it wrong! I didn't...!
 m04	10.68	13.86	Ayaka		やめて！お兄ちゃん！違うの！	Stop it, big brother! It's not what you think!
-m04	20.36	22.16	Ayaka		このお兄ちゃんのおっちょこちょい！	You and your jumping to conclusions!
+m04	20.36	22.16	Ayaka		このお兄ちゃんのおっちょこちょい！	You always jump to conclusions, big brother!
 m05	0.00	0.66	Ayaka		あ？	Oh?
 m05	2.06	3.22	Ishiguro		ちょっと見せてみろ	Let me take a look.
 m05	3.22	9.90	Ishiguro		もうすぐ１７になろうってのに、いつまでガキみたいなことしてるんだ	You're almost seventeen. How long are you going to act like a little kid?
 m05	10.68	11.38	Ayaka		はいはい	Yes, yes.
 m05	13.34	14.66	Ayaka		お父さんみたいでしょ	He's just like a dad, isn't he?
-m05	14.66	20.28	Emi		うちもお兄ちゃんと二人だけだから。優しくて素敵なお兄さんじゃない	It's just me and my brother, too. I think he's a sweet, wonderful brother.
+m05	14.66	20.28	Emi		うちもお兄ちゃんと二人だけだから。優しくて素敵なお兄さんじゃない	It's just me and my brother, too. Yours is so sweet! What a great big brother!
 m05	20.28	21.04	Ishiguro		これ	Here.
 m05	22.54	24.76	Ayaka		なにこれ、ダッサーイ	What IS this? It's sooo tacky!
 m05	25.46	26.72	Ishiguro	?	バイキンよけだよ	It's to keep the germs off you.
 m05	27.56	31.48	Ishiguro		いくらお子ちゃまでも、悪い虫が寄ってこないとも限らないからな	Even a little kid like you might have some pest come buzzing around.
-m05	32.76	35.90	Ayaka		だいたいね、お兄ちゃん考えが古いのよ	You know, your ideas are so old-fashioned!
+m05	32.76	35.90	Ayaka		だいたいね、お兄ちゃん考えが古いのよ	Honestly, big brother, you're so old-fashioned!
 m05	35.90	37.92	Ishiguro		俺はお前のためを思って言ってるんだぞ	I'm only saying it for your own good.
 m06	24.00	25.12	Shima		はい、志摩です	Yes, Shima speaking.
 m06	25.78	27.34	Dispatcher		緊急事件が発生しました	We have an emergency.
@@ -84,7 +84,7 @@ m13	58.98	61.60	Maki		音楽コンクールで一等賞取ったの	I won first 
 m13	61.60	65.50	Mother		真紀ちゃんすごーい。ママには最高のプレゼントよ	Maki-chan, that's amazing! It's the best present Mama could ask for.
 m13	67.24	67.90	Mother		ありがとう	Thank you.
 m13	70.22	72.78	Saki (now)		いつだって私は一人だった	I was always alone.
-m13	73.82	76.38	Saki (now)		昨日までも、明日からも	Every day till then, and every day after.
+m13	73.82	76.38	Saki (now)		昨日までも、明日からも	Right up through yesterday. And I always will be.
 m14	8.40	10.20	Araki		大丈夫か	Are you all right?
 m14	10.20	12.40	Saki		うん、大丈夫	Yes. I'm all right.
 m14	12.40	14.04	Araki		よかった	Good...
@@ -114,11 +114,11 @@ m16	51.26	55.34	Eiji		肩だって胸だって持ちてえんだよ、俺は。�
 m16	55.34	56.72	Shima	?	うるせえよ、ガキ	Zip it, kid.
 m17	0.84	5.00	Emi		ちょっと、そこのお二人さん。何コソコソしてんのよ	Hey, you two over there! What are you sneaking around for?
 m17	5.40	7.76	Ayaka		うぶな高校生、誘惑してんじゃないの？	Leading an innocent schoolboy astray?
-m17	7.94	11.48	Emi & Ayaka		へぇー！神聖な病院で？信じらんない！	Whaaat? In a hospital? Unbelievable!
+m17	7.94	11.48	Emi & Ayaka		へぇー！神聖な病院で？信じらんない！	Whaaat? In these sacred halls? Unbelievable!
 m17	14.76	19.00	Shima		あら、私のボディに参ってるのはエイジ君の方よ	Excuse me? Eiji-kun's the one who's fallen for MY charms.
 m17	19.88	23.18	Shima		ま、幼児体型のあなたたちには無理な話よね	Not that two little kids like you would understand.
 m17	24.26	27.80	Emi		どうせ矯正下着とかで形ごまかしてんでしょ	I bet it's all girdles and padding!
-m17	27.80	30.66	Ayaka		そうそう、脱いだらダラーンよ、ダラーン	Yeah! Without them, everything goes droop!
+m17	27.80	30.66	Ayaka		そうそう、脱いだらダラーンよ、ダラーン	Yeah! Without 'em, everything just saaags! Saaaags!
 m17	30.66	32.00	Emi		あ、ヒット	Ooh, direct hit.
 m17	32.44	34.94	Ayaka		やば、心の傷に触れたみたい	Uh-oh. I think we touched a sore spot.
 m17	34.94	37.82	Shima		きぃー、同情した私がバカだったわ	Argh! To think I felt sorry for you two!
@@ -134,7 +134,7 @@ m17	68.40	71.36	Eiji (narrating)		それとも、背後にもっと大きな何�
 m17	72.44	76.20	Eiji (narrating)		少なくとも俺の中で、この事件はまだ終わっていない	For me, at least, this case isn't over yet.
 m18	0.90	5.00	Emi		ちょっと、そこのお二人さん。何コソコソしてんのよ	Hey, you two over there! What are you sneaking around for?
 m18	5.40	7.68	Ayaka		うぶな高校生、誘惑してんじゃないの？	Leading an innocent schoolboy astray?
-m18	8.00	11.48	Emi & Ayaka		へぇー！神聖な病院で？信じらんない！	Whaaat? In a hospital? Unbelievable!
+m18	8.00	11.48	Emi & Ayaka		へぇー！神聖な病院で？信じらんない！	Whaaat? In these sacred halls? Unbelievable!
 m18	15.18	23.66	Shima		まあ、あんたたちみたいなしょんべんくさい小学生に、エイジ君は全然興味ないでしょうよ	Well, I'm sure Eiji-kun couldn't care less about a pair of snot-nosed grade-school brats.
 m18	23.98	28.98	Emi		ふん。タレパイや小じわまみれのオバンなんかに言われたかないわよ	Hmph! Like we'd listen to a saggy, wrinkly old hag!
 m18	31.28	32.90	Shima		同情した私がバカだったわ	To think I felt sorry for you two!
@@ -155,7 +155,7 @@ m18	96.60	99.54	Shima		そう、やっぱりあなただったのね	I see. So i
 m19	1.04	5.50	Sawaki		ほら、ちょっと並べ替えれば、この通り	There. Rearrange the letters a little, and voila.
 m19	7.56	12.28	Shima		いつもあなたはそうやって、人の命をおもちゃにする	You always do this. You treat people's lives like toys.
 m19	12.28	14.08	Sawaki		それは心外だな	Now, that hurts.
-m19	14.80	19.42	Sawaki		僕におもちゃにされるのなら、光栄と思ってもらわないと	If I choose someone for a toy, they ought to feel honored.
+m19	14.80	19.42	Sawaki		僕におもちゃにされるのなら、光栄と思ってもらわないと	Anyone I choose as my plaything ought to feel honored.
 m19	24.54	25.96	Shima		沢木晃	Akira Sawaki...
 m19	25.96	30.90	Shima		あなたを絶対捕まえてみせる	I swear I'll catch you.
 m20	1.32	3.86	Sawaki		所詮はこの程度の器か	So that was all she amounted to.
