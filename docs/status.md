@@ -3,7 +3,7 @@
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
 - **Phase:** 9. Release complete 2026-12-29. `python -X utf8 tools/release.py --version 1.0` exited 0.
-  Local only per D9. `release/Psychometrer_Eiji_EN_v1.0.zip` (363,417 bytes, SHA-256
+  Published 2026-12-29 (D10): https://github.com/mtlgames/psychometrer-eiji-en/releases/tag/v1.0. `release/Psychometrer_Eiji_EN_v1.0.zip` (363,417 bytes, SHA-256
   `02cb5f9889a28d255c9ef56486d1e14d2faac786c0eb7ffece090172eec59b0e`) holds the Track 1 xdelta and README.
   Clean re-application matched the tested build byte for byte. Audit found no original game data in the patch.
   Cold boot `build/psychometrer_en.cue` with both BINs. Track 2 unchanged. Smoke passed at frame 2600.

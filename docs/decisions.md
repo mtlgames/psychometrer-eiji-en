@@ -16,4 +16,5 @@ D1-D9 come from the owner's standing answers for harness runs.
 | D6 | 2026-12-29 | Specs and plans | need approval, pre-approved | Pre-approved: go through every checkpoint without asking |
 | D7 | 2026-12-29 | Existing saves or savestates | - | None provided: build the debug tool |
 | D8 | 2026-12-29 | Review agent | claude, codex, opencode, antigravity | `codex` |
-| D9 | 2026-12-29 | Publishing | - | Never `gh release create`, never change the repo's visibility. The run ends at a built and verified release zip |
+| D9 | 2026-12-29 | Publishing | - | Never `gh release create`, never change the repo's visibility. The run ends at a built and verified release zip (replaced by D10) |
+| D10 | 2026-12-29 | Publish 1.0 | - | The user asked to publish: repo public under `mtlgames`, GitHub release v1.0, then `clean.py` |
