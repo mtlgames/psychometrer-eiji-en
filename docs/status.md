@@ -2,7 +2,16 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release (not started). Phase 8 done 2026-12-29: `python -X utf8 tools/check_qa.py` exit 0, smoke 0,
+- **Phase:** 9. Release complete 2026-12-29. `python -X utf8 tools/release.py --version 1.0` exited 0.
+  Local only per D9. `release/Psychometrer_Eiji_EN_v1.0.zip` (363,417 bytes, SHA-256
+  `02cb5f9889a28d255c9ef56486d1e14d2faac786c0eb7ffece090172eec59b0e`) holds the Track 1 xdelta and README.
+  Clean re-application matched the tested build byte for byte. Audit found no original game data in the patch.
+  Cold boot `build/psychometrer_en.cue` with both BINs. Track 2 unchanged. Smoke passed at frame 2600.
+  All 36 tests, 15 story chapters and 335 visual sheets passed, no scenes to re-tour. Four full frames committed.
+  Three Codex agents sampled all 15 chapter groups on this build. No findings. See `docs/bugs.md` for routes and
+  limits. Keep `work/playtest/`, `work/qa/` and `work/rc/` for verification. Repeating the same release command
+  checks the existing archive against a fresh build without replacing it.
+- **Phase 8:** done 2026-12-29: `python -X utf8 tools/check_qa.py` exit 0, smoke 0,
   Track 1 SHA-1 `659ced7b85caa32e588313c3cd0477a8648c7824`.
 - **Phase 8 (2026-12-29), all on that build:** `tools/tour.py` 3,756 screens of 36 scenarios and `tools/tour_screens.py` 142
   menu texts, compared pixel by pixel, 0 wrong; `tools/tour_movies.py` 205 shots of 20 movies. Every text was seen but one
@@ -61,8 +70,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
   must end within their movie (m14 fixed). Codex checked the new signs against the enlarged frames: no wrong reading,
   three wordings changed (`work/review/signs/report.md`). status.json has phase 6's original check again; run `tools/check.py` as well,
   the pre-commit hook does: both exited 0 on 2026-12-29.
-- **Next:** phase 9 (SKILL.md's row): `tools/release.py` from the skill's `assets/release.py`, agent playtest of every
-  chapter (`docs/bugs.md`), README, 4 page screenshots.
+- **Next:** no outstanding phase. No publishing or visibility changes. For a future revision:
   1. After any rebuild: `qa_gate.py scope work/qa/manifest.tsv` names what to tour again; then `tools/check_qa.py init`,
      `todo`, `vqa.py codex work/qa/chunks/*.txt --verdicts work/qa/verdicts --jp work/qa/tour_jp`, `tools/check_qa.py`.
      Don't run `tools/check.py` with an emulator open on `build/`: it rebuilds the disc.
