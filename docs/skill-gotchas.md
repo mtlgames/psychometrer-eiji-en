@@ -15,3 +15,4 @@ One line each: the reference file it belongs in, then the fact.
 - pipeline.md §Leftover Japanese: two-ASCII-letters-per-code encodings share Shift-JIS kanji lead bytes, so jp_left.py reads the English as kanji. Scan for kana only (leads 82/83) and compare text by readback.
 - pipeline.md §Marker: the marker disc showed every box fine, but messages split by a pause or portrait command share one screen: lay out and check such spans together, not one string at a time.
 - pipeline.md §Checks: armips `-temp list.txt` lists every address it writes (twice if written twice), which gives romdiff --writes the asm side; a `.fill` over space Python writes later shows as an overlap.
+- pipeline.md §Release: clean.py keeps text records only under work/qa/, so a repo gate reading work/playtest/ (release.py playtests) loses its report.md, log.tsv and last shot. Set them aside before --yes, or keep playtest evidence under work/qa/.

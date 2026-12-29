@@ -9,8 +9,12 @@ Updated at the end of every session. Keep it to what the next session needs; his
   Cold boot `build/psychometrer_en.cue` with both BINs. Track 2 unchanged. Smoke passed at frame 2600.
   All 36 tests, 15 story chapters and 335 visual sheets passed, no scenes to re-tour. Four full frames committed.
   Three Codex agents sampled all 15 chapter groups on this build. No findings. See `docs/bugs.md` for routes and
-  limits. Keep `work/playtest/`, `work/qa/` and `work/rc/` for verification. Repeating the same release command
-  checks the existing archive against a fresh build without replacing it.
+  limits. Repeating the same release command checks the existing archive against a fresh build without replacing it.
+- **Cleaned 2026-12-29** with `clean.py` after publishing: `build/`, armips, PCSX-Redux, xdelta3 and rebuildable `work/`
+  folders are gone. Get the tools back before building or committing (the pre-commit check builds):
+  `python -X utf8 tools/skill.py fetch_emu.py armips --version v0.11.0`, `pcsx --version qa-3`, `xdelta3 --version v3.1.0`.
+  Kept in `work/playtest/`: each session's `report.md`, `log.tsv` and last shot, which `release.py` reads. `clean.py`
+  deletes that folder, so set those files aside before running it again.
 - **Phase 8:** done 2026-12-29: `python -X utf8 tools/check_qa.py` exit 0, smoke 0,
   Track 1 SHA-1 `659ced7b85caa32e588313c3cd0477a8648c7824`.
 - **Phase 8 (2026-12-29), all on that build:** `tools/tour.py` 3,756 screens of 36 scenarios and `tools/tour_screens.py` 142
