@@ -28,6 +28,14 @@ class Movies(unittest.TestCase):
             with self.subTest(rows=rows):
                 self.assertEqual(len(subtitles.cue_problems(rows)), 1)
 
+    def test_wrap(self):
+        self.assertEqual(subtitles.wrap("But there are too many people around here."),
+                         ["But there are too many people", "around here."])
+        self.assertEqual(subtitles.wrap("Her side? I'd take her front, too! ...Kiddin'!"),
+                         ["Her side? I'd take her front, too!", "...Kiddin'!"])  # a sentence may stand alone
+        self.assertEqual(subtitles.wrap("Sorry to disappoint you. I'm not Maki-san."),
+                         ["Sorry to disappoint you. I'm", "not Maki-san."])  # no break inside a name
+
     def test_signs(self):
         self.assertEqual(subtitles.sign_problems([sign("0", "4"), sign("5", "9", align="down", x1="24", en="Far too long",
                                                                        y1="100")]), [])

@@ -1214,7 +1214,7 @@
   "offset": 9259,
   "bytes": 82,
   "jp": "どうしてこのテーブルに{br}{color:02}石黒警部殺害事件の凶器と同じ{br}音楽{color:00}が残っていたのかしら？",
-  "en": "Why would this table hold {color:02}the same music as the knife that killed Inspector Ishiguro{color:00}?",
+  "en": "Why would this table hold{page}{color:02}the same music as the knife that killed Inspector Ishiguro{color:00}?",
   "box": "dialogue",
   "max": null,
   "label": 68,

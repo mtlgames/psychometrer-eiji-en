@@ -15,11 +15,16 @@ if ch then
   -- 0x8002259C(record, scenario): loads group 4 chunk `scenario` (the boot passes 1)
   L.on_exec(0x8002259C, function()
     if warped then return end
-    warped = true
+    warped, WARPED = true, true        -- WARPED and TOURING: shared with tour.lua
     PCSX.getRegisters().GPR.n.a1 = ch
     mem[RECORD + 0x20], mem[RECORD + 0x21] = ch, 0
     L.log("WARP " .. SCENE .. " frame " .. L.frame)
   end)
+end
+-- s00 is the city map's script (scene.lua's CODE='2B 00 00' opens the map itself). On the map it plays the recap of the
+-- chapter in story variable 100: RECAP=2,3,6,8,9,11-13,15,17-21,23. A plain warp into s00 stays black without one.
+if ch == 0 or RECAP then
+  L.on_exec(0x800129F8, function() mem[0x1DF97C] = RECAP or 6 end)  -- op 15, a test of story variables
 end
 
 -- String viewer: VIEW='0x1234,0x2000' (offsets of message ops 0x0E in the warped scenario's script buffer, see
@@ -80,7 +85,7 @@ L.on_frame(function(n)
     end
   end
   -- in VIEW mode the mashing stops at the first swapped message; the viewer presses after each shot
-  if press and n % 60 == 0 and ti == 0 and L.route_done() and not (menu and n > 7000) then L.press("circle", 6) end
+  if press and n % 60 == 0 and ti == 0 and not TOURING and L.route_done() and not (menu and n > 7000) then L.press("circle", 6) end
   if menu and n == 7300 then L.press("triangle", 8) end
   if SCENE_FLAG then
     local ok = warped and mem[SCENE_FLAG % 0x200000] == SCENE_VAL

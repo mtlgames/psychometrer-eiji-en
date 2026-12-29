@@ -61,11 +61,24 @@ def width(text, size=SIZE):
     return font(size).getlength(text)
 
 
+def wrap(text):
+    """Lines of at most LETTERS. A last line of one word takes company from the line before, unless it is a sentence."""
+    lines = textwrap.wrap(text, LETTERS, break_on_hyphens=False)
+    for columns in range(LETTERS - 1, LETTERS // 2, -1):
+        if len(lines) == 1 or " " in lines[-1] or lines[-2][-1] in ".!?":
+            break
+        shorter = textwrap.wrap(text, columns, break_on_hyphens=False)
+        if len(shorter) > len(lines):
+            break
+        lines = shorter
+    return lines
+
+
 def cue_problems(rows):
     bad, last = [], ("", 0.0)
     for r in rows:
         start, end, en = float(r["start"]), float(r["end"]), r["en"]
-        lines = textwrap.wrap(en, LETTERS)
+        lines = wrap(en)
         why = []
         if not (en and en.isascii() and r["speaker"] and r["sure"] in ("", "?")):
             why.append("empty or non-ASCII field")

@@ -5,7 +5,6 @@ first, last (frames), x, y (from the top of the 320x240 screen), w, h, paper, in
 a 1-bit picture of w*h pixels (bit 0 of the first word is the top left pixel, rows are not padded).
 """
 import struct
-import textwrap
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -31,7 +30,7 @@ def cue(row):
     bar = Image.new("L", (subtitles.WIDTH, TOP))
     pen = ImageDraw.Draw(bar)
     pen.fontmode = "1"
-    for n, line in enumerate(textwrap.wrap(row["en"], subtitles.LETTERS)):
+    for n, line in enumerate(subtitles.wrap(row["en"])):
         pen.text((subtitles.WIDTH // 2, 13 + n * 15), line, 255, subtitles.font(subtitles.SIZE), "ms")
     left, _, right, _ = bar.getbbox()
     left, right = left & ~1, (right + 1) & ~1  # LoadImage moves whole words

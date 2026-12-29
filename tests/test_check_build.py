@@ -45,6 +45,13 @@ class Readback(unittest.TestCase):
         self.assertEqual(check_build.readback(self.exe, bytes(broken), self.script),
                          ["picture 0x18ec800: not the redraw"])
 
+    def test_original_portrait(self):
+        original = read_file("DATA.DAT")
+        redrawn, ranges = check_build.required_pictures(original)
+        start, end = ranges["picture 0x1ac5800"]
+        broken = self.script.replace(redrawn[start:end], original[start:end])
+        self.assertEqual(check_build.readback(self.exe, self.data, broken), ["s02: chunk head differs"])
+
 
 class Written(unittest.TestCase):
     """The build itself goes wrong, so the files made again go wrong with it."""

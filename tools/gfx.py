@@ -264,6 +264,16 @@ def stand(im):
     text(im, box(208, 118, 229, 122), ["NEW CDs"], SANS, (16, 16, 16), stretch=1.4)
 
 
+def cap(cell):
+    """The police cap of portrait 3D: cell `cell` (7 across, 36x64) of a scenario's portrait sheet."""
+    def draw(im):
+        x, y = cell % 7 * 36, cell // 7 * 64
+        for row in range(y, y + 7):
+            im.paste(im.getpixel((x + 6, row)), (x + 7, row, x + 28, row + 1))
+        crisp(im, x + 5, y - 2, "POLICE", TINY, 8, (168, 112, 48), width=26)
+    return draw
+
+
 IMAGES = {
     0x18EC800: ramen((136, 176, 176), (112, 48, 64)), 0x1A5A000: ramen((48, 128, 160), (32, 16, 72)),
     0x369CEC: stand, 0x1FC8370: places, 0x1F551C0: title, 0x1846000: magazine, 0x1A29800: note, 0x1A74000: elevator,
@@ -274,6 +284,7 @@ IMAGES = {
     0x588DCC: board(box(110, 96, 144, 101), box(112, 96, 142, 101)),
     0xA4F6C8: hose_far, 0xA5E9AC: hose_near, 0x18BE000: school(False), 0x1949800: school(True),
     0x16C1800: phone, 0x1D5D7E8: phone,
+    0x1AC5800: cap(14), 0x1AE9800: cap(18), 0x1B95000: cap(17), 0x1C08000: cap(16),
 }
 
 

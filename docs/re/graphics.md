@@ -2,7 +2,8 @@
 
 All art found is plain TIM (no compression): `python -X utf8 tools/timdump.py work/recon/tree/DATA.DAT
 work/recon/tim` gives 350 distinct images, labelled with DATA.DAT offsets. No TIMs in the EXE. All 15 sheets were
-looked at. Movies (XA.DAT): every shot of all 21 was looked at twice in phase 6, small signs as the enlarged average
+looked at. timdump.py skips the 36 portrait sheets that open the group 4 chunks (their image length field is wrong);
+`tools/portraits.py` draws those: only portrait 3D has lettering (G35-G38, found in phase 8). Movies (XA.DAT): every shot of all 21 was looked at twice in phase 6, small signs as the enlarged average
 of many frames (that is how the garage board and the graffiti became readable).
 
 `tools/verify.py` checks the two tables here. One row per label, each with its own ID. Last column:
@@ -47,6 +48,11 @@ of many frames (that is how the garage board and the graffiti became readable).
 | G30 | 0x822A34 | Whiteboard | unreadable: characters 4 px high |
 | G31 | 0x832604 | Whiteboard and chart | unreadable: characters 4 px high |
 | G32 | 0x1A38800 | Medicine box label | unreadable: only 21 and Latin-looking strokes at 12x |
+| G34 | 0x16C1800 | The phone's other button labels | unreadable: characters 4-5 px high, blurred, none certain at 20x |
+| G35 | 0x1AC5800 | Portrait 3D, the forensic officer's cap: 警視庁 (portrait sheet of s02, cell 14) | redrawn |
+| G36 | 0x1AE9800 | The same cap (s04, cell 18) | redrawn |
+| G37 | 0x1B95000 | The same cap (s13, cell 17) | redrawn |
+| G38 | 0x1C08000 | The same cap (s19, cell 16) | redrawn |
 | G33 | 0x1968800 | Shopfront sign | Latin: cut off, no Japanese on it |
 
 ## Movies (XA.DAT)

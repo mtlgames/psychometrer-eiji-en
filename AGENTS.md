@@ -8,7 +8,8 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Build:    `python -X utf8 tools/build.py` -> build/psychometrer_en.bin + .cue + Track 2. Checks rom.sha1 first. Add `--identity` to compare both tracks without touching build/.
 - Check:    `python -X utf8 tools/check.py` (tests + lint + `tools/verify.py`: open review findings, subtitles, picture survey; the pre-commit hook runs this)
 - Gate:     `python -X utf8 tools/check_build.py` (check, polish ticked, build, no write outside allowed ranges).
-- Movies:   `python -X utf8 tools/tour_movies.py [1 2 ..]` shoots every subtitle and overlay on the built disc.
+- Tours (QA, on the built disc; sheets in `work/qa/tour/`): `python -X utf8 tools/tour.py [s01 ..]` every script page, compared pixel by pixel (about 10 min for all); `tools/tour_screens.py [job ..]` menus, map, redrawn pictures, credits (`--jp`: the original, for the reviewers' pairs); `tools/tour_movies.py [1 2 ..]` every subtitle and overlay.
+- QA gate:  `python -X utf8 tools/check_qa.py` (every text seen, every sheet passed on this build; `init` after a tour, `todo` for the reviewers' chunks).
 - Smoke:    `python -X utf8 tools/skill.py emu.py build/psychometrer_en.cue --out work/qa/smoke --frames 2600 --smoke` (until a build exists, use the original: `"rom/Psychometrer Eiji (Japan).cue"`)
 - Warp:     `tools/debug/warp.lua` (needs `emu.py --debugger --var "SCENE='s10'"`; `VIEW='0x2726'` = string viewer, ids from `tools/strings.py`) + `scenes.tsv`; `python -X utf8 tools/check_debug.py` regenerates all states (never ask the user to play to a scene)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (written in phase 9; xdelta vs the Track 1 .bin; never publish without the user)

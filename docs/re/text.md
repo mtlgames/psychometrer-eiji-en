@@ -65,7 +65,13 @@ one two-byte glyph and advances by two. The extractor rejects unknown bytes and 
 - Loader `0x80037E20(dest, group, index)` reads any DATA.DAT entry. Script op goes to a room through
   `0x800162CC(record)` (group 0 chunk, sub-entry).
 - Group 0-3 offset tables are sector offsets from base LBA; DATA.DAT starts at LBA 214.
-- Chunk 0 is a script too (vibration prompt, intro text) but warping into it from the boot stays black: not reached.
+- Chunk 0 is the city map's script, with a recap per chapter (story variable 100 at 0x801DF97C). Script op `2B 00 00`
+  opens the map from any scenario; a plain warp into chunk 0 stays black without a chapter that has a recap.
+- Boot loads group 6 chunk 2 (title pictures) at frame ~785, before the opening movie. The title accepts input about
+  700 frames later when circle skips the movie; with a save on the card the cursor starts on LOAD (left/right moves it).
+- Script ops used by `tools/tour_screens.py`: `29 room 00` enters a room (group 0 chunk), `29 FE v` turns to its view v
+  (the TIMs of the chunk in order), `05 00 n` shows still n (group 3 chunk). Interpreter result FF: the staff roll.
+- Skip flag: byte +0x46 of the record in s4 at 0x80011E18 set to 1 prints a message at once (`tools/debug/tour.lua`).
 - `tools/strings.py` lists the 2,818 original 0E offsets and first text for the debug viewer. The Lua
   viewer scans for 0C without decoding operands by default. For markers use explicit STOPS as described below.
 

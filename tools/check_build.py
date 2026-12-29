@@ -135,6 +135,11 @@ def required_pictures(original):
     return reference, ranges
 
 
+def moved(exe, span):
+    """A picture in the head of a script chunk goes to SCRIPT.DAT with it; readback compares it there."""
+    return any(script_offset(exe, n) <= span[0] and span[1] <= script_offset(exe, n) + SCRIPT for n in range(COUNT))
+
+
 def written(built, writes, labels):
     """Problems between the write log and the files: a write overwritten, doubled or unlogged, a required picture
     nobody wrote, and a hook that doesn't jump to its assembled routine."""
@@ -145,7 +150,9 @@ def written(built, writes, labels):
            for error in romdiff.check(read_file(name), built[name], [], log)[0]]
     _, ranges = required_pictures(read_file("DATA.DAT"))
     drawn = {by for *_, by in writes["DATA.DAT"]} - {"old scripts"}
-    bad += [f"{name}: in only one of the survey and the write log" for name in sorted(drawn ^ set(ranges))]
+    old_exe = read_file("SLPS_018.69")
+    in_place = {name for name, span in ranges.items() if not moved(old_exe, span)}
+    bad += [f"{name}: in only one of the survey and the write log" for name in sorted(drawn ^ in_place)]
     for address, label in CALLS.items():
         word, = struct.unpack_from("<I", built["SLPS_018.69"], exe_offset(address))
         if word >> 26 not in (2, 3) or 0x80000000 | (word & 0x3FFFFFF) << 2 != labels.get(label):
@@ -232,7 +239,7 @@ def readback(exe, data, script_dat):
 
     pictures, ranges = required_pictures(old_data)
     bad += [f"{name}: not the redraw" for name, (a, b) in ranges.items()
-            if pictures[a:b] == old_data[a:b] or data[a:b] != pictures[a:b]]
+            if pictures[a:b] == old_data[a:b] or data[a:b] != pictures[a:b] and not moved(old_exe, (a, b))]
 
     lba = script_lba()
     table = [GROUP4_LBA + s - lba for s in struct.unpack_from(f"<{COUNT + 1}I", exe, GROUP4_TABLE)]

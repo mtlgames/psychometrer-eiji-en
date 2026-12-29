@@ -266,6 +266,9 @@ def patch_english(tree, lba):
     sectors.append(len(moved) // 2048)
     first, last = script_offset(exe, 0), script_offset(exe, COUNT - 1)
     last += SCRIPT + len(script(data, exe, COUNT - 1))
+    for entry in [e for e in data_log if first <= e[0] < last]:  # copied with their script; here they are only blanked
+        data_log.remove(entry)
+        data[entry[0]:entry[0] + len(entry[1])] = entry[1]
     put(data_log, data, first, bytes(last - first), "old scripts")  # nothing may still read the old copy
     put(exe_log, exe, GROUP4_TABLE, struct.pack(f"<{COUNT+1}I", *(lba - GROUP4_LBA + s for s in sectors)),
         "script sector table")

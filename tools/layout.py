@@ -17,21 +17,35 @@ def visible(text):
     return CODE.sub("", text)
 
 
+def greedy(part, columns):
+    out = []
+    line = re.match(" *", part)[0]  # leading spaces of a paragraph are kept as an indent
+    for word in part.split():
+        gap = "" if not visible(line).strip() else " "
+        if gap and len(visible(line)) + 1 + len(visible(word)) > columns:
+            out.append(line)
+            line, gap = "", ""
+        line += gap + word
+    return out + [line]
+
+
 def wrap(text):
-    """Greedy lines of at most COLUMNS visible letters."""
+    """Lines of at most COLUMNS visible letters, each as full as possible, but no last line of a single word when
+    slightly shorter lines before it avoid that."""
     out = []
     for part in text.split("{br}"):
-        # A code sticks to the word it touches. Leading spaces of a paragraph are kept as an indent.
+        # A code sticks to the word it touches.
         part = re.sub(r" (\{[^}]*\}) ", r" \1", part)  # "the {color:02} knife": one space, not two
-        indent = re.match(" *", part)[0]
-        line = indent
-        for word in part.split():
-            gap = "" if not visible(line).strip() else " "
-            if gap and len(visible(line)) + 1 + len(visible(word)) > COLUMNS:
-                out.append(line)
-                line, gap = "", ""
-            line += gap + word
-        out.append(line)
+        lines = greedy(part, COLUMNS)
+        for columns in range(COLUMNS - 1, COLUMNS // 2, -1):
+            if len(lines) == 1 or len(lines[-1].split()) > 1:
+                break
+            shorter = greedy(part, columns)
+            if len(shorter) > len(lines):
+                break
+            if len(shorter[-1].split()) > 1:
+                lines = shorter
+        out += lines
     return out
 
 
@@ -57,18 +71,47 @@ def pages(text):
         for sentence in split_sentences(block):
             joined = page + sentence if page else sentence.lstrip()
             if page and len(wrap(joined)) > LINES:
-                out += chunks(wrap(page))
+                out += chunks(page)
                 joined = sentence.lstrip()
             page = joined
-        out += chunks(wrap(page))
+        out += chunks(page)
     return out
 
 
-def chunks(lines):
-    """A sentence longer than a page: balance it, so no page holds one stray word."""
+JOINING = {"and", "but", "or", "so", "because", "when", "if", "that", "who", "which", "where", "while", "after",
+           "before", "until", "since", "than", "as", "for", "with", "in", "on", "at", "from", "to", "by", "of"}
+
+
+def clause_break(text):
+    """A sentence of two pages: the two halves cut after a comma or the like, else before a joining word, as evenly
+    as possible and never inside a coloured term. None if no such cut fits."""
+    for joining in (False, True):
+        cuts = []
+        for m in re.finditer(" ", text):
+            left, right = text[:m.start()], text[m.end():]
+            codes = re.findall(r"\{color:(..)\}", left)
+            lone = min(len(visible(left)), len(visible(right))) < 12
+            if lone or codes and codes[-1] != "00" or right.startswith("{color:00}"):
+                continue
+            word = visible(right).split()[0].strip(",.\"'").lower()
+            if word not in JOINING if joining else not re.search(r"([,;:]|\.\.\.|--)[\"')]*$", visible(left)):
+                continue
+            pair = [wrap(left), wrap(right)]
+            if max(map(len, pair)) <= LINES:
+                cuts.append((abs(len(visible(left)) - len(visible(right))), pair))
+        if cuts:
+            return min(cuts)[1]
+    return None
+
+
+def chunks(text):
+    """A sentence longer than a page: cut it at a clause, or balance it, so no page holds one stray word."""
+    lines = wrap(text)
     count = -(-len(lines) // LINES)
     if count == 1:
         return [lines]
+    if count == 2 and clause_break(text):
+        return clause_break(text)
     size, extra = divmod(len(lines), count)
     result, at = [], 0
     for i in range(count):
@@ -130,7 +173,7 @@ def overflows(drawn):
 
 
 def problems(text):
-    out = []
+    out = [f"no space before the coloured words: {m[0]!r}" for m in re.finditer(r"\w[.!?,;:]\{color:\d+\}\w", text)]
     for page in pages(text):
         if len(page) > LINES:
             out.append(f"page has {len(page)} lines, the box {LINES}")
@@ -151,6 +194,14 @@ def demo():
     for s in ("Find {color:02}knife{color:00}. Now.", "the {color:02}knife{color:00}", "Find the {color:02}Joker{color:00}, ok"):
         assert not problems(s), (s, even(s))
         assert visible(even(s)) == visible(s)
+    assert wrap("Sounded like it came from in here.") == ["Sounded like it came from", "in here."]
+    assert wrap("Somebody fired a shot nearby, extraordinarily") == ["Somebody fired a shot", "nearby, extraordinarily"]
+    assert wrap("Won't move. Incomprehensibilities.") == ["Won't move.", "Incomprehensibilities."]
+    term = "Tests have shown: When exposed to a {color:02}sound signal of a specific frequency{color:00}, they"
+    assert [len(p) for p in pages(term + " will attack.")] == [1, 3]  # the term stays on one page
+    assert pages("A person with an iron will leaves shallow marks when he cuts his own throat with a long blade.")[1][
+        0].startswith("when")
+    assert problems("I have.{color:02}Kyoto{color:00}!")
     assert problems("x" * 29) and problems("a{br}b{br}c{br}d") == []
 
 

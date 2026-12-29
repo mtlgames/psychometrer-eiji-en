@@ -1,22 +1,21 @@
 """Play every movie on the built disc and shoot the middle of each subtitle and overlay.
 
-    python -X utf8 tools/tour_movies.py [movie numbers]   # shots in work/qa/movies/mNN/, sheets work/qa/movies/mNN.png
+    python -X utf8 tools/tour_movies.py [movie numbers]   # shots in work/qa/cover/movies/mNN/, sheets work/qa/tour/movies/
 """
 import subprocess
 import sys
 from pathlib import Path
 
-from PIL import Image
-
 import build
 import moviesub
 import subtitles
+import tour_screens
 from skill import SCRIPTS
 
 sys.path.append(SCRIPTS)
 from pool import run_cmd, run_pool
 
-OUT = build.ROOT / "work/qa/movies"
+OUT = tour_screens.tour.COVER / "movies"
 
 
 def pictures(block):
@@ -24,6 +23,11 @@ def pictures(block):
     count = int.from_bytes(block[:4], "little")
     records = [moviesub.RECORD.unpack_from(block, 4 + moviesub.RECORD.size * n) for n in range(count)]
     return sorted({(r[0] + r[1]) // 2 for r in records})
+
+
+def sheets(name):
+    tiles = [(shot.stem, shot) for shot in sorted((OUT / name).glob(f"{name}_*.png"))]
+    tour_screens.sheet(f"movies/{name}", tiles, (0, 0, 320, 240), down=3)
 
 
 def main(numbers):
@@ -43,10 +47,7 @@ def main(numbers):
         shots = sorted((OUT / name).glob(f"{name}_*.png"))
         if status or len(shots) != len(wanted):
             raise RuntimeError(f"exit {status}, {len(shots)} of {len(wanted)} shots")
-        sheet = Image.new("RGB", (4 * 320, -(-len(shots) // 4) * 240), "red")
-        for i, shot in enumerate(shots):
-            sheet.paste(Image.open(shot).convert("RGB"), (i % 4 * 320, i // 4 * 240))
-        sheet.save(OUT / f"{name}.png")
+        sheets(name)
         return 0
 
     OUT.mkdir(parents=True, exist_ok=True)

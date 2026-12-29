@@ -2,8 +2,16 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 8. QA in the emulator (not started). Phase 7 done 2026-12-29: `python -X utf8 tools/check_build.py` exit 0,
-  smoke 0, Track 1 SHA-1 `35506cbfbbe8f439a4b432605de6415debdf39f8` (builds are now repeatable).
+- **Phase:** 9. Release (not started). Phase 8 done 2026-12-29: `python -X utf8 tools/check_qa.py` exit 0, smoke 0,
+  Track 1 SHA-1 `659ced7b85caa32e588313c3cd0477a8648c7824`.
+- **Phase 8 (2026-12-29), all on that build:** `tools/tour.py` 3,756 screens of 36 scenarios and `tools/tour_screens.py` 142
+  menu texts, compared pixel by pixel, 0 wrong; `tools/tour_movies.py` 205 shots of 20 movies. Every text was seen but one
+  (`docs/text_unshown.tsv`: the save title, which only the BIOS card manager shows). Codex passed all 335 sheets
+  (`work/qa/verdicts/`). Found and fixed: 警視庁 on the cap of portrait 3D (G35-G38), memory card messages that read wrong
+  together or sat left of the original's middle (leading spaces in `script/system.json`), `!!` against the glossary, one-word last lines, a missing space before coloured words (now a lint rule).
+  Chapters 6, 8, 10, 11, 12 and 15 were reviewed again: `ok`. The ending song starts at the right place on the shifted
+  Track 2 (asked for 62:12:00, song at 62:12:55; the console's track list has no frames). Nobody listened to it.
+- **Phase 7:** done 2026-12-29: `python -X utf8 tools/check_build.py` exit 0 (builds are repeatable).
 - **Phase 7 second review fixes (2026-12-29):** both Important findings of r2 fixed. `check_build.py` checks the
   build's write log with the skill's `romdiff.py` (asm writes from armips' `-temp` listing, so doubled writes show),
   checks the four hook jumps reach their routines, and renders required pictures from the survey in
@@ -53,19 +61,18 @@ Updated at the end of every session. Keep it to what the next session needs; his
   must end within their movie (m14 fixed). Codex checked the new signs against the enlarged frames: no wrong reading,
   three wordings changed (`work/review/signs/report.md`). status.json has phase 6's original check again; run `tools/check.py` as well,
   the pre-commit hook does: both exited 0 on 2026-12-29.
-- **Next:** phase 8 (set its check in status.json first).
-  1. QA tour and visual-QA verdicts (codex, `vqa.py`): scenes s01-s35, item menu, save screens; movie sheets from
-     `tools/tour_movies.py` (only m16, m20, m21 looked at).
-  2. Every graphics row (`docs/re/graphics.md` G ids) and the staff roll in a zoomed cold-boot shot of the build:
-     not yet seen in-game. Also the ending song after the Track 2 shift.
-  3. Look at: the two-line wrap of "Signs: Hostess Bar, China Pub, Great Deals" (one word on line 2).
-  4. A text edit re-opens its chapter's story verdict: `batches.py chapters`, `qa_gate.py init`, `tools/review.py
+- **Next:** phase 9 (SKILL.md's row): `tools/release.py` from the skill's `assets/release.py`, agent playtest of every
+  chapter (`docs/bugs.md`), README, 4 page screenshots.
+  1. After any rebuild: `qa_gate.py scope work/qa/manifest.tsv` names what to tour again; then `tools/check_qa.py init`,
+     `todo`, `vqa.py codex work/qa/chunks/*.txt --verdicts work/qa/verdicts --jp work/qa/tour_jp`, `tools/check_qa.py`.
+     Don't run `tools/check.py` with an emulator open on `build/`: it rebuilds the disc.
+  2. A text edit re-opens its chapter's story verdict: `batches.py chapters`, `qa_gate.py init`, `tools/review.py
      story`, `qa_gate.py verdict`. Chapter files don't show where a choice leads (phase 6 review, Minor 3).
 - **Open questions:** normal use of EXE chapter labels unknown (measured by a forced save-list index). s19_21AB, s25_0616
   and s31_0510 appear unreachable by control flow. Movie lines marked `?` in `script/movies.tsv` need a listener.
   Staff names without a published romanization are guesses.
-- **Not covered by the warp:** chunk 0 recaps, load route, BIOS browser and endings not verified among s01-s35.
-  The marker tour reaches the title vibration prompt, native save/overwrite and item list. No save editor.
+- **Not covered by the tours:** the BIOS card manager, and natural play from scene to scene (the tours warp and force
+  texts). No save editor.
 - **Open bugs:** none.
 - **Not verified:** keyboard input in the PCSX-Redux window. An unattended run can't give the window focus (same limit
   as in the sibling PS1 repos); headless pad input, which all the tools use, works.
